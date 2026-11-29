@@ -10,7 +10,10 @@ This directory (`C:\Users\bensa\Documents\Antigravity\BENSAHAL\Limudim`) is Elan
   - When guiding through **Chrome DevTools** or **Fiddler**, state clearly:
     1. *Why* we are doing the action (the concept in plain everyday Hebrew).
     2. *Exact* button/checkbox/dropdown names as they appear on screen (for example: in Chrome DevTools `Network conditions`, explain that the dropdown stays on `Custom...` and the text is typed in the input field **below** the dropdown after unchecking `Use browser default`, and distinguish clearly between the top `Network` tab and the bottom `Network conditions` drawer).
-- **No Git / No Firebase**: At this stage, the user explicitly requested **no Git** and **no Firebase** in `Limudim`. Do not initialize Git or Firebase unless explicitly asked in the future.
+- **Git & Firebase Hosting**:
+  - **GitHub Repository**: `https://github.com/ebensahal/Limudim.git` (Account: `ebensahal`)
+  - **Firebase Project**: `limudim-bensahal` (`https://limudim-bensahal.web.app`, Account: `ben.sahal@gmail.com`)
+  - Only run `git commit` / `git push` or `firebase deploy` after Elan explicitly asks for or approves it in the conversation (per global user rules).
 - **Local Dashboard**: `Limudim` runs a local study dashboard via `python server.py 8096` at `http://localhost:8096` (connected to the **Capacitor Manager** widget).
 
 ---
