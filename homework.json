@@ -1,0 +1,238 @@
+{
+  "courses": [
+    {
+      "id": "websec-campus-il",
+      "title": "WebSec — לזהות חולשות, לבנות הגנות",
+      "platform": "קמפוס IL",
+      "lab_url": "http://pizzaluigi/",
+      "fiddler_url": "http://pizzaluigi/",
+      "chapters": [
+        {
+          "num": "1",
+          "title": "פרק 1 — Web ו־Web Security על רגל אחת",
+          "status": "done",
+          "summary": "פרוטוקול HTTP (בקשות, תגובות, Status Codes), כותרות (Headers), עוגיות (Cookies), סשנים והפרדת צד־לקוח מצד־שרת."
+        },
+        {
+          "num": "2",
+          "title": "פרק 2 — Parameter Tampering: זיוף ערכי פרמטרים",
+          "status": "done",
+          "summary": "2.1–2.2 עקרון המתקפה | 2.3 תרגול מלא באתר הפיצה (User-Agent GetPizza, VIP disabled, טעינת כסף, שדה הנחה נסתר >100%, עוגיית user_level=3, ו־IDOR ב־Order History) | 2.4 דרכי הגנה ואימות לפי Session ID."
+        },
+        {
+          "num": "3",
+          "title": "פרק 3 — XSS (Cross-Site Scripting): הזרקת קוד שרץ בצד־לקוח",
+          "status": "done",
+          "summary": "3.1 היכרות וכוחו של סקריפט | 3.2.1–3.2.2 מתקפות XSS קבועה (Stored + תולעת סמי) ומשתקפת (Reflected + DOM) | 3.3 תרגול ב־Pizza Luigi (הזרקת תמונה + הורדה אוטומטית של coupon.pdf) | 3.4 הגנה (Whitelist מול Blacklist, Escaping, מתכנת הווב בבר ומסמך מערך הסייבר הלאומי v1.71)."
+        },
+        {
+          "num": "4",
+          "title": "פרק 4 — CSRF (Cross-Site Request Forgery): זיוף בקשות",
+          "status": "done",
+          "summary": "4.1 היכרות ו־3 התנאים ל־CSRF | 4.2.1–4.2.2 זיוף בקשות GET (נטפליקס 2006) ו־POST (טופס מוסתר ב־attack.com) ומנגנון SOP | 4.3 'בקשות מושלמות', 'המקרה של דורה 1' ו'המקרה של דורה 2' (GET עם <img> ו־POST עם XMLHttpRequest) | 4.4 הגנות: חסימת דומיינים ('קח-ביס' ו־CORS), טוקן CSRF (והעשרת גניבתו ב־XSS), והגנה מבוססת אינטראקציה (סיסמה מחדש / OTP + OWASP)."
+        },
+        {
+          "num": "5",
+          "title": "פרק 5 — Session Hijacking: גניבת סשן",
+          "status": "done",
+          "summary": "5.1 היכרות והשוואה מול CSRF | 5.2.1–5.2.2 ניחוש סשן (Brute Force וניחוש מושכל + חידת 60) וגניבת סשן (XSS, Session Sniffing בבית הקפה ו־Session Fixation) | 5.3 תרגיל 'המקרה של קרלו' (XSS+CSRF+Hijacking) | 5.4 הגנות: PRNG (16 בתים), IDS, דגל HttpOnly והצפנת HTTPS."
+        },
+        {
+          "num": "6",
+          "title": "פרק 6 — סיכום: מה עשינו ולאן ממשיכים מכאן? + אתגר הכספת (SQL Injection)",
+          "status": "done",
+          "summary": "6.1 מקורות המשך רשמיים (OWASP Top 10, Juice Shop, Hacksplaining, Hack.me, WebGoat) | 6.2 פיצוח 'אתגר הכספת' באמצעות SQL Injection על antonio7 (antonio7\" -- ) וחשיפת סכום השוד 1555554 ($1,555,554) | 6.3 צ'קליסט המפתח המאובטח."
+        }
+      ]
+    },
+    {
+      "id": "networks-714913",
+      "title": "תקשורת נתונים ורשתות מחשבים (שאלון 714913)",
+      "platform": "מכללה / מה״ט",
+      "chapters": [
+        {
+          "num": "net-2",
+          "title": "פרק 2 — גדלים וסוגים של רשתות ומחשוב ענן",
+          "status": "in_progress",
+          "summary": "Switch, Router, Modem, Access Point, MAC vs IP, PAN/LAN/WAN, SOHO, Intranet/Extranet/Internet, Public/Private/Hybrid/Community Cloud, IaaS/PaaS/SaaS ו־Virtualization."
+        },
+        {
+          "num": "net-3",
+          "title": "פרק 3 — טופולוגיות של רשתות",
+          "status": "in_progress",
+          "summary": "טופולוגיה פיזית מול לוגית, אפיק (Bus), כוכב (Star), כוכב מורחב (Extended Star), טבעת (Ring / Token Ring), סריג (Mesh) חלקי ומלא וקריאת תרשימי מבחן מה״ט."
+        },
+        {
+          "num": "net-4",
+          "title": "פרק 4 — היררכיה בין מחשבים: P2P ו־Client/Server",
+          "status": "in_progress",
+          "summary": "הבחנה בין טופולוגיה לארכיטקטורה, רשת שוויונית (Peer-to-Peer, BitTorrent, קוד Socket), רשת שרת־לקוח (Client/Server, SPOF, Bottleneck) וזיהוי connect() מול bind() במבחן."
+        },
+        {
+          "num": "net-5",
+          "title": "פרק 5 — מודל OSI ומודל השכבות (7 שכבות, כימוס ואיתור תקלות)",
+          "status": "in_progress",
+          "summary": "שכבה/שירות/ממשק (Socket)/פרוטוקול, 7 שכבות ה־OSI, כימוס (Encapsulation) וקילוף (Decapsulation), יחידות מידע PDU (Data, Segment, Packet, Frame, Bits), קידוד (UTF-8) מול הצפנה (TLS), מצבי Simplex/Half-Duplex/Full-Duplex, תת־שכבת MAC וגילוי שגיאות CRC, ואיתור תקלות מלמטה למעלה + שאלות מבחני מה״ט 2024–2026."
+        },
+        {
+          "num": "net-6",
+          "title": "פרק 6 — סוגי תווך ותקשורת פיזית (Transmission Media)",
+          "status": "in_progress",
+          "summary": "שכבה 1 וכרטיס הרשת (NIC), אות אנלוגי מול דיגיטלי (עמידות לרעש קטן), 4 שיבושי אות (Noise, Attenuation, Reflection/Multipath, Crosstalk), כבלי נחושת וזוגות שזורים (4 זוגות/8 מוליכים, RJ-45 מול PoE, קטגוריות Cat 5e/6/6A ב־MHz מול קצב ב־Mbps, וסיכוך UTP/STP/FTP), סיב אופטי (Core/Cladding, החזרה פנימית מלאה, בידוד חשמלי בין בניינים, ו־Multi-Mode למרחק קצר מול Single-Mode למרחק גדול), ותקשורת אלחוטית וגלים (T=1/f, λ=v/f, SSID של WLAN, ו־Infrastructure מול Ad Hoc)."
+        },
+        {
+          "num": "net-7",
+          "title": "פרק 7 — שיטות גישה לתווך: Ethernet · CSMA/CD · Token Ring",
+          "status": "in_progress",
+          "summary": "Ethernet (IEEE 802.3), מסגרת שכבה 2 (Frame) מול חבילת שכבה 3 (Packet), כתובת MAC (48 ביט / 6 בתים), מבנה מסגרת Ethernet וגדלים (64–1518 בתים: 6+6+2+46..1500+4, ללא Preamble/SFD), גילוי שגיאות CRC בשדה FCS (מבחן 2026: בדיקת תקינות כל מסגרת בנפרד ללא תיקון), תווך משותף והתנגשות (Collision) עקב Propagation Delay, מנגנון CSMA/CD ו־Binary Exponential Backoff, אתרנט מודרני עם Switch ו־Full-Duplex ללא CSMA/CD (מבחן 2026!), גישה מבוקרת בטבעת אסימון (Token Ring: אסימון 3B SD|AC|ED, מסגרת נתונים, והתאוששות בתחנת פיקוח), וספירת תחומי התנגשות (Collision Domains) מול תחומי שידור (Broadcast Domains) במבחן 2024."
+        }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t_net_7",
+      "course": "רשתות תקשורת — שאלון 714913",
+      "title": "פרק 7 — שיטות גישה לתווך: מעבר על שליף Ethernet / CSMA/CD / Token Ring, סימולטור מסגרת 64–1518B ותחומי התנגשות/שידור, ותרגול שאלות מה״ט 2024–2026",
+      "done": false,
+      "created_at": "2026-11-29"
+    },
+    {
+      "id": "t_net_6",
+      "course": "רשתות תקשורת — שאלון 714913",
+      "title": "פרק 6 — סוגי תווך ותקשורת פיזית: מעבר על שליף נחושת/סיב/אלחוט, מחשבון גלים (T=1/f) ותרגול שאלות מה״ט 2025–2026 (SSID, Single-Mode מול Multi-Mode ו־Ad Hoc)",
+      "done": false,
+      "created_at": "2026-11-22"
+    },
+    {
+      "id": "t_net_5",
+      "course": "רשתות תקשורת — שאלון 714913",
+      "title": "פרק 5 — מודל OSI ומודל השכבות: מעבר על כרטיסיות הרנטגן ותרגול שאלות מבחני מה״ט 2024–2026",
+      "done": false,
+      "created_at": "2026-11-15"
+    },
+    {
+      "id": "t_net_1",
+      "course": "רשתות תקשורת — שאלון 714913",
+      "title": "דף עבודה מסכם פרקים 2–4: חלק א׳ (12 שאלות סגורות — 24 נק׳)",
+      "done": false,
+      "created_at": "2026-11-08"
+    },
+    {
+      "id": "t_net_2",
+      "course": "רשתות תקשורת — שאלון 714913",
+      "title": "דף עבודה מסכם פרקים 2–4: חלק ב׳ (6 שאלות פתוחות 13–18 — 36 נק׳)",
+      "done": false,
+      "created_at": "2026-11-08"
+    },
+    {
+      "id": "t_net_3",
+      "course": "רשתות תקשורת — שאלון 714913",
+      "title": "דף עבודה מסכם פרקים 2–4: חלק ג׳ (ניתוח תרחיש משולב סעיפים א׳–ח׳ — 40 נק׳)",
+      "done": false,
+      "created_at": "2026-11-08"
+    },
+    {
+      "id": "t1",
+      "course": "WebSec — קמפוס IL",
+      "title": "חיבור מעבדת Pizza Luigi (VirtualBox + פורט 8888) לווידג'ט",
+      "done": true,
+      "created_at": "2026-11-01"
+    },
+    {
+      "id": "t2",
+      "course": "WebSec — קמפוס IL",
+      "title": "פרק 2.3 — תרגיל: רק מובייל (זיוף User-Agent ל־GetPizza)",
+      "done": true,
+      "created_at": "2026-11-01"
+    },
+    {
+      "id": "t3",
+      "course": "WebSec — קמפוס IL",
+      "title": "פרק 2.3 — תרגיל: צ'קליסט של פרמטרים (VIP, טעינת כסף, שדה הנחה נסתר, ובונוס user_level=3)",
+      "done": true,
+      "created_at": "2026-11-01"
+    },
+    {
+      "id": "t4",
+      "course": "WebSec — קמפוס IL",
+      "title": "פרק 2.3 — תרגיל: היסטוריית הזמנות של משתמש אחר (/history?get=53 מתוך משתמש 49)",
+      "done": true,
+      "created_at": "2026-11-01"
+    },
+    {
+      "id": "t5",
+      "course": "WebSec — קמפוס IL",
+      "title": "פרק 2.4 — שאלת סיכום: הגנה באמצעות מזהה סשן (Session ID) במקום פרמטר URL",
+      "done": true,
+      "created_at": "2026-11-01"
+    },
+    {
+      "id": "t6",
+      "course": "WebSec — קמפוס IL",
+      "title": "פרק 3.1 — היכרות עם מתקפת XSS + שאלה: היכן רץ הקלט הזדוני (בדפדפן של הקורבן)",
+      "done": true,
+      "created_at": "2026-11-01"
+    },
+    {
+      "id": "t7",
+      "course": "WebSec — קמפוס IL",
+      "title": "פרק 3.2–3.3 — מתקפות XSS קבועה ומשתקפת + תרגיל אנדריאה (הזרקת תמונה והורדה אוטומטית של coupon.pdf)",
+      "done": true,
+      "created_at": "2026-11-15"
+    },
+    {
+      "id": "t8",
+      "course": "WebSec — קמפוס IL",
+      "title": "פרק 3.4 — הגנה מפני XSS (רשימה לבנה מול שחורה, Escaping, מתכנת הווב בבר ומסמך מערך הסייבר הלאומי v1.71)",
+      "done": true,
+      "created_at": "2026-11-15"
+    },
+    {
+      "id": "t9",
+      "course": "WebSec — קמפוס IL",
+      "title": "פרק 4.1–4.2.2 — מתקפת CSRF (GET ו־POST), מנגנון SOP, ופתרון תרגילי 'שלב־אחרי־שלב', 'מנגנון הסבון' ו'מי שלח פיצה?'",
+      "done": true,
+      "created_at": "2026-11-15"
+    },
+    {
+      "id": "t10",
+      "course": "WebSec — קמפוס IL",
+      "title": "פרק 4.3 — תרגיל 'בקשות מושלמות' (סעיף א׳ 'ארבעים גנובים' + סעיף ב׳ 'יאי!') ותרגיל 'המקרה של דורה 1' באתר הפיצה",
+      "done": true,
+      "created_at": "2026-11-15"
+    },
+    {
+      "id": "t11",
+      "course": "WebSec — קמפוס IL",
+      "title": "פרק 4.3–4.4 — תרגיל 'המקרה של דורה 2' (GET עם <img> ו־POST עם XMLHttpRequest) + הגנות מפני CSRF (CORS, טוקן CSRF, אימות מחדש ו־OTP)",
+      "done": true,
+      "created_at": "2026-11-22"
+    },
+    {
+      "id": "t12",
+      "course": "WebSec — קמפוס IL",
+      "title": "פרק 5 — Session Hijacking (גניבת סשן): התעלומה של קרלו בבית הקפה, תרגיל 'המקרה של קרלו' והגנות PRNG / IDS / HttpOnly / HTTPS",
+      "done": true,
+      "created_at": "2026-11-22"
+    },
+    {
+      "id": "t13",
+      "course": "WebSec — קמפוס IL",
+      "title": "פרק 6 — סיכום הקורס ופיצוח 'אתגר הכספת' (SQL Injection לחשבון antonio7 וחשיפת סכום השוד 1555554)",
+      "done": true,
+      "created_at": "2026-11-22"
+    }
+  ],
+  "personal_notes": "• רשתות תקשורת (שאלון 714913 — פרקים 2–7):\n  - דף עבודה מסכם (פרקים 2–4): חלק א (24 נק') + חלק ב (36 נק') + חלק ג תרחיש (40 נק') = 100 נקודות.\n  - כלל זהב מפרק 2: כתובת IP = היעד הסופי בעולם; כתובת MAC = המסירה המקומית בקישור הנוכחי (אל Default Gateway כשיוצאים מה־LAN).\n  - כלל זהב מפרק 3: כוכב (Star) מבודד תקלת כבל בודד אך תלוי במתג המרכזי; סריג (Mesh) נותן שרידות ומסלול חלופי.\n  - כלל זהב מפרק 4: טופולוגיה = מבנה החיבורים; ארכיטקטורה = חלוקת התפקידים (P2P מול Client/Server). בקוד C: connect() = לקוח, bind() = שרת.\n  - כלל זהב מפרק 5 (מודל OSI): יחידות מידע (PDU) מלמעלה למטה: Data (7-5) → Segment/Datagram (4, Port) → Packet (3, IP/Router) → Frame (2, MAC/Switch/CRC) → Bits (1, אותות פיזיים). קידוד (UTF-8) ≠ הצפנה (TLS); שכבה 2 עם CRC רק מגלה שגיאה וזורקת מסגרת (לא מתקנת — TCP בשכבה 4 משדר מחדש); DHCP פועל בשכבה 7!\n  - כלל זהב מפרק 6 (סוגי תווך ותקשורת פיזית): 3 סוגי תווך = נחושת (אות חשמלי), סיב אופטי (אור + החזרה פנימית מלאה + בידוד חשמלי מלא בין בניינים!), אלחוט (גלים אלקטרומגנטיים). בסיבים: Single-Mode = ליבה צרה למרחקים גדולים; Multi-Mode = ליבה רחבה עם נפיצה אופנית (Modal Dispersion) למרחקים קצרים (מבחן 2026!). בנחושת: 4 זוגות שזורים (8 גידים) להפחתת Crosstalk; RJ-45 = המחבר בעוד PoE = חשמל+נתונים על כבל Ethernet; משרד רגיל = UTP, מפעל עם מנועים/EMI = STP/FTP; MHz = תדירות (Cat 6) בעוד Mbps = קצב נתונים. בגלים ואלחוט: T = 1/f (עבור 2MHz זמן המחזור הוא 0.5μs); תדר גבוה יותר = אורך גל (λ=v/f) קצר יותר; SSID = שם רשת ה־WLAN (מבחן 2025!); Ad Hoc במבחן 2026 = כל מחשב מתפקד כנתב ושולח נתונים.\n  - כלל זהב מפרק 7 (שיטות גישה לתווך — Ethernet, CSMA/CD, Token Ring): מסגרת Ethernet (IEEE 802.3) בשכבה 2 = 6B Dest MAC + 6B Src MAC + 2B Type/Length + 46..1500B Data(+Pad) + 4B FCS = גודל 64 עד 1518 בתים (ללא Preamble/SFD!). מינימום 64 בתים נקבע לזיהוי התנגשות בזמן שידור. CRC = שיטת החישוב, FCS = השדה במסגרת (מבחן 2026: CRC בודק תקינות כל מסגרת בנפרד ופוסל מסגרת פגומה ללא תיקון!). ב־Ethernet קלאסי (Hub/Bus, Half-Duplex) האזנה אינה מונעת התנגשות בגלל זמן התפשטות (Propagation Delay) ← משתמשים ב־CSMA/CD (זיהוי התנגשות ← עצירה ← Jam ← המתנה אקראית Binary Exponential Backoff). ב־Ethernet מודרני עם Switch כל פורט פועל ב־Full-Duplex ולכן אין התנגשויות ואין צורך ב־CSMA/CD (מבחן 2026!). ב־Token Ring הגישה מבוקרת באמצעות אסימון קצר בן 3 בתים (SD|AC|ED) ואין התנגשויות (תחנת הפיקוח מטפלת באסימון שאבד או במסגרת שממשיכה להסתובב). תחומי התנגשות ושידור (מבחן 2024): Hub = תחום התנגשות אחד משותף; Switch = מפריד תחומי התנגשות (כל פורט תחום נפרד) אך אינו מפריד תחום שידור; Router = מפריד תחומי שידור (Broadcast Domains)!\n\n• מזהי משתמשים שלי באתר Pizza Luigi:\n  - משתמש VIP (עם הזמנות): מזהה 53\n  - משתמש רגיל (לבדיקות נקיות): מזהה 49\n  - ערך עוגייה שמקנה 20% הנחה: user_level = 3",
+  "networks_hw": {
+    "studentName": "אילן בן סהל",
+    "studentClass": "הנדסאי תוכנה",
+    "studentDate": "08/11/2026",
+    "partAPicks": {
+      "1": 1
+    },
+    "partBText": {},
+    "partCText": {}
+  }
+}

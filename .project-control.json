@@ -1,0 +1,589 @@
+{
+  "schema_version": 2,
+  "project_name": "Limudim",
+  "updated_at": "2026-11-09T08:46:48",
+  "health_score": 94,
+  "last_audit": {
+    "project_name": "Limudim",
+    "ran_at": "2026-11-09T08:46:48",
+    "deep_browser_ran": true,
+    "health_score": 94,
+    "summary": {
+      "pass": 14,
+      "warn": 2,
+      "fail": 0,
+      "na": 1
+    },
+    "categories": [
+      {
+        "id": "runtime",
+        "title": "1. חיבורים ושרת חי",
+        "icon": "🔌",
+        "checks": [
+          {
+            "key": "runtime:folder_exists",
+            "title": "נגישות תיקייה וקובצי בסיס",
+            "task_title": "בדיקת קובצי הגדרות בסיס בפרויקט",
+            "status": "pass",
+            "details": "הפרויקט תקין ונגיש (C:\\Users\\bensa\\Documents\\Antigravity\\BENSAHAL\\Limudim).",
+            "recommendation": "",
+            "create_task_on_warn": true
+          },
+          {
+            "key": "runtime:dev_server_http",
+            "title": "זמינות שרת ותגובת HTTP (:8096)",
+            "task_title": "תיקון תגובת שרת הפיתוח בפורט 8096",
+            "status": "pass",
+            "details": "השרת מגיב עם HTTP 200 תוך 22ms.",
+            "recommendation": "",
+            "create_task_on_warn": false
+          }
+        ],
+        "status": "pass"
+      },
+      {
+        "id": "ui_browser",
+        "title": "2. ממשק, כפתורים ושגיאות דפדפן",
+        "icon": "🖥️",
+        "checks": [
+          {
+            "key": "ui_browser:console_errors",
+            "title": "שגיאות Console וקריסות JavaScript",
+            "task_title": "",
+            "status": "pass",
+            "details": "0 שגיאות Console או חריגות Runtime זוהו בדפדפן.",
+            "recommendation": "",
+            "create_task_on_warn": false
+          },
+          {
+            "key": "ui_browser:network_failures",
+            "title": "תקינות קריאות רשת ומשאבים (API / Assets)",
+            "task_title": "",
+            "status": "pass",
+            "details": "כל בקשות הרשת והמשאבים נטענו בהצלחה ללא שגיאות 4xx/5xx או CORS.",
+            "recommendation": "",
+            "create_task_on_warn": false
+          },
+          {
+            "key": "ui_browser:buttons_and_dom",
+            "title": "רינדור מסך, כפתורים ותמונות",
+            "task_title": "",
+            "status": "pass",
+            "details": "העמוד מרונדר תקין (90 כפתורים נבדקו, 0 תמונות שבורות).",
+            "recommendation": "",
+            "create_task_on_warn": false
+          }
+        ],
+        "status": "pass"
+      },
+      {
+        "id": "rtl_mobile",
+        "title": "3. תאימות עברית (RTL) ומובייל",
+        "icon": "📱",
+        "checks": [
+          {
+            "key": "rtl_mobile:mobile_overflow",
+            "title": "רספונסיביות מובייל/טאבלט (רוחב 390px)",
+            "task_title": "",
+            "status": "pass",
+            "details": "ללא חריגת רוחב (Horizontal Overflow) בתצוגת מובייל 390x844.",
+            "recommendation": "",
+            "create_task_on_warn": false
+          },
+          {
+            "key": "rtl_mobile:viewport_rtl",
+            "title": "תאימות Viewport וכיווניות עברית (RTL)",
+            "task_title": "",
+            "status": "pass",
+            "details": "הגדרות Viewport וכיווניות התצוגה תקינות.",
+            "recommendation": "",
+            "create_task_on_warn": false
+          }
+        ],
+        "status": "pass"
+      },
+      {
+        "id": "security",
+        "title": "4. אבטחה, הרשאות וסודות",
+        "icon": "🛡️",
+        "checks": [
+          {
+            "key": "security:secrets_leak",
+            "title": "סריקת מפתחות וסודות חשופים בקוד",
+            "task_title": "",
+            "status": "pass",
+            "details": "לא נמצאו מפתחות פרטיים או טוקנים חשופים בקוד המקור.",
+            "recommendation": "",
+            "create_task_on_warn": false
+          },
+          {
+            "key": "security:env_gitignore",
+            "title": "הגנת קובצי .env וסודות ב-Git",
+            "task_title": "",
+            "status": "pass",
+            "details": "קובצי .env מוגנים כראוי ואינם חשופים ב-Git.",
+            "recommendation": "",
+            "create_task_on_warn": false
+          },
+          {
+            "key": "security:rules_and_xss",
+            "title": "חוקי הרשאות (Firebase Rules) והגנת XSS",
+            "task_title": "",
+            "status": "pass",
+            "details": "לא זוהו חוקי Firebase פרוצים או קריאות eval מסוכנות.",
+            "recommendation": "",
+            "create_task_on_warn": false
+          },
+          {
+            "key": "security:encryption_and_tls",
+            "title": "הצפנת תקשורת (HTTPS/TLS) והצפנת מידע רגיש",
+            "task_title": "",
+            "status": "pass",
+            "details": "כל הקריאות החיצוניות מוצפנות ולא זוהה אחסון סיסמאות בטקסט גלוי (זוהה שימוש בהצפנה/TLS ב-index.html).",
+            "recommendation": "",
+            "create_task_on_warn": false
+          }
+        ],
+        "status": "pass"
+      },
+      {
+        "id": "build_code",
+        "title": "5. קומפילציה, תלויות ואיכות קוד",
+        "icon": "⚙️",
+        "checks": [
+          {
+            "key": "build_code:python_syntax",
+            "title": "תקינות תחביר קובצי Python",
+            "task_title": "",
+            "status": "pass",
+            "details": "כל קובצי ה-Python בפרויקט עוברים בדיקת py_compile בהצלחה.",
+            "recommendation": "",
+            "create_task_on_warn": false
+          },
+          {
+            "key": "build_code:hardcoded_localhost",
+            "title": "מוכנות לפרודקשן (כתובות Localhost קשיחות)",
+            "task_title": "",
+            "status": "pass",
+            "details": "לא נמצאו כתובות localhost קשיחות בקוד ה-Frontend.",
+            "recommendation": "",
+            "create_task_on_warn": false
+          }
+        ],
+        "status": "pass"
+      },
+      {
+        "id": "mobile_cap",
+        "title": "6. סנכרון מובייל ו-Capacitor",
+        "icon": "📦",
+        "checks": [
+          {
+            "key": "mobile_cap:not_capacitor",
+            "title": "פלטפורמת Capacitor Android",
+            "task_title": "",
+            "status": "na",
+            "details": "פרויקט Web / Backend (ללא תיקיית Capacitor Android).",
+            "recommendation": "",
+            "create_task_on_warn": false
+          }
+        ],
+        "status": "na"
+      },
+      {
+        "id": "git_env",
+        "title": "7. בקרת גרסאות ומשתני סביבה",
+        "icon": "🌿",
+        "checks": [
+          {
+            "key": "git_env:git_status",
+            "title": "חיבור לבקרת גרסאות (Git)",
+            "task_title": "אתחול מאגר Git לפרויקט לגיבוי ומעקב גרסאות",
+            "status": "warn",
+            "details": "הפרויקט עדיין אינו מנוהל במאגר Git.",
+            "recommendation": "מומלץ לחבר ל-Git כדי למנוע אובדן קוד ולאפשר סנכרון בין מחשבים.",
+            "create_task_on_warn": false
+          }
+        ],
+        "status": "warn"
+      },
+      {
+        "id": "resilience",
+        "title": "8. עמידות, יציבות ומשאבים",
+        "icon": "⚡",
+        "checks": [
+          {
+            "key": "resilience:error_handling",
+            "title": "טיפול בשגיאות רשת (try/catch סביב קריאות API)",
+            "task_title": "הוספת טיפול בשגיאות (try/catch) לקריאות fetch חשופות",
+            "status": "warn",
+            "details": "נמצאו קבצים עם קריאות fetch ללא בלוק try/catch או .catch(): visual-labs.js",
+            "recommendation": "עטוף קריאות שרת ב-try/catch והצג הודעה ידידותית למשתמש במקרה של כשל רשת.",
+            "create_task_on_warn": true
+          },
+          {
+            "key": "resilience:ram_usage",
+            "title": "צריכת זיכרון שרת פעיל (RAM)",
+            "task_title": "בדיקת דליפת זיכרון חריגה בשרת הפרויקט",
+            "status": "pass",
+            "details": "תהליכי השרת צורכים כעת 17.8 MB RAM.",
+            "recommendation": "",
+            "create_task_on_warn": false
+          }
+        ],
+        "status": "warn"
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "tsk_b421ea38da",
+      "title": "הוספת טיפול בשגיאות (try/catch) לקריאות fetch חשופות",
+      "description": "נמצאו קבצים עם קריאות fetch ללא בלוק try/catch או .catch(): visual-labs.js\nהמלצה לתיקון: עטוף קריאות שרת ב-try/catch והצג הודעה ידידותית למשתמש במקרה של כשל רשת.",
+      "category": "resilience",
+      "severity": "medium",
+      "source": "audit",
+      "check_key": "resilience:error_handling",
+      "code_path": "",
+      "auto_fix_hint": "",
+      "agent_done": false,
+      "agent_summary": "",
+      "agent_completed_at": "",
+      "owner_verified": false,
+      "owner_verified_at": "",
+      "owner_notes": "",
+      "created_at": "2026-11-09T08:00:43",
+      "updated_at": "2026-11-09T08:46:48"
+    }
+  ],
+  "qa_platforms": [
+    "web",
+    "windows"
+  ],
+  "qa_testers": [
+    "איגור",
+    "קובי",
+    "דודו",
+    "אילן"
+  ],
+  "qa_features": [
+    {
+      "id": "html_index_html",
+      "category": "1. מסכים, עמודים וניווט ראשי",
+      "title": "מסך WebSec Interactive Lab | אילן בן סהל (index.html)",
+      "description": "פתיחת index.html, בדיקת פריסת העמוד, תקינות פונטים וצבעים, כפתורים וטפסים ללא שגיאות קונסול.",
+      "codePath": "index.html"
+    },
+    {
+      "id": "html_sec_index_html_pctbar",
+      "category": "2. רכיבי ממשק, לשוניות ואינטראקציה (UI & Modals)",
+      "title": "רכיב / אזור ממשק Pctbar (#pctBar)",
+      "description": "בדיקת תצוגה, כפתורים ואינטראקציה של האזור #pctBar בתוך index.html.",
+      "codePath": "index.html"
+    },
+    {
+      "id": "html_sec_index_html_chaptersnavlist",
+      "category": "2. רכיבי ממשק, לשוניות ואינטראקציה (UI & Modals)",
+      "title": "רכיב / אזור ממשק Chaptersnavlist (#chaptersNavList)",
+      "description": "בדיקת תצוגה, כפתורים ואינטראקציה של האזור #chaptersNavList בתוך index.html.",
+      "codePath": "index.html"
+    },
+    {
+      "id": "html_sec_index_html_stageinner",
+      "category": "2. רכיבי ממשק, לשוניות ואינטראקציה (UI & Modals)",
+      "title": "רכיב / אזור ממשק Stageinner (#stageInner)",
+      "description": "בדיקת תצוגה, כפתורים ואינטראקציה של האזור #stageInner בתוך index.html.",
+      "codePath": "index.html"
+    },
+    {
+      "id": "html_fn_index_html_escapehtml",
+      "category": "2. רכיבי ממשק, לשוניות ואינטראקציה (UI & Modals)",
+      "title": "פעולת מערכת: Escape Html (escapeHtml)",
+      "description": "בדיקת הפעלת הפונקציה escapeHtml() מתוך הממשק ב-index.html ווידוא השלמת הפעולה ללא שגיאות.",
+      "codePath": "index.html"
+    },
+    {
+      "id": "html_fn_index_html_toggletheme",
+      "category": "2. רכיבי ממשק, לשוניות ואינטראקציה (UI & Modals)",
+      "title": "פעולת מערכת: Toggle Theme (toggleTheme)",
+      "description": "בדיקת הפעלת הפונקציה toggleTheme() מתוך הממשק ב-index.html ווידוא השלמת הפעולה ללא שגיאות.",
+      "codePath": "index.html"
+    },
+    {
+      "id": "html_fn_index_html_chstatus",
+      "category": "2. רכיבי ממשק, לשוניות ואינטראקציה (UI & Modals)",
+      "title": "פעולת מערכת: Ch Status (chStatus)",
+      "description": "בדיקת הפעלת הפונקציה chStatus() מתוך הממשק ב-index.html ווידוא השלמת הפעולה ללא שגיאות.",
+      "codePath": "index.html"
+    },
+    {
+      "id": "html_fn_index_html_rendersidebar",
+      "category": "2. רכיבי ממשק, לשוניות ואינטראקציה (UI & Modals)",
+      "title": "פעולת מערכת: Render Sidebar (renderSidebar)",
+      "description": "בדיקת הפעלת הפונקציה renderSidebar() מתוך הממשק ב-index.html ווידוא השלמת הפעולה ללא שגיאות.",
+      "codePath": "index.html"
+    },
+    {
+      "id": "html_fn_index_html_renderhomebento",
+      "category": "2. רכיבי ממשק, לשוניות ואינטראקציה (UI & Modals)",
+      "title": "פעולת מערכת: Render Home Bento (renderHomeBento)",
+      "description": "בדיקת הפעלת הפונקציה renderHomeBento() מתוך הממשק ב-index.html ווידוא השלמת הפעולה ללא שגיאות.",
+      "codePath": "index.html"
+    },
+    {
+      "id": "html_fn_index_html_renderchapterlab",
+      "category": "2. רכיבי ממשק, לשוניות ואינטראקציה (UI & Modals)",
+      "title": "פעולת מערכת: Render Chapter Lab (renderChapterLab)",
+      "description": "בדיקת הפעלת הפונקציה renderChapterLab() מתוך הממשק ב-index.html ווידוא השלמת הפעולה ללא שגיאות.",
+      "codePath": "index.html"
+    },
+    {
+      "id": "html_fn_index_html_renderch4visualcard",
+      "category": "2. רכיבי ממשק, לשוניות ואינטראקציה (UI & Modals)",
+      "title": "פעולת מערכת: Render Ch4Visual Card (renderCh4VisualCard)",
+      "description": "בדיקת הפעלת הפונקציה renderCh4VisualCard() מתוך הממשק ב-index.html ווידוא השלמת הפעולה ללא שגיאות.",
+      "codePath": "index.html"
+    },
+    {
+      "id": "html_fn_index_html_renderch5visualcard",
+      "category": "2. רכיבי ממשק, לשוניות ואינטראקציה (UI & Modals)",
+      "title": "פעולת מערכת: Render Ch5Visual Card (renderCh5VisualCard)",
+      "description": "בדיקת הפעלת הפונקציה renderCh5VisualCard() מתוך הממשק ב-index.html ווידוא השלמת הפעולה ללא שגיאות.",
+      "codePath": "index.html"
+    },
+    {
+      "id": "html_fn_index_html_setchapterstatus",
+      "category": "2. רכיבי ממשק, לשוניות ואינטראקציה (UI & Modals)",
+      "title": "פעולת מערכת: Set Chapter Status (setChapterStatus)",
+      "description": "בדיקת הפעלת הפונקציה setChapterStatus() מתוך הממשק ב-index.html ווידוא השלמת הפעולה ללא שגיאות.",
+      "codePath": "index.html"
+    },
+    {
+      "id": "html_fn_index_html_rendercards",
+      "category": "2. רכיבי ממשק, לשוניות ואינטראקציה (UI & Modals)",
+      "title": "פעולת מערכת: Render Cards (renderCards)",
+      "description": "בדיקת הפעלת הפונקציה renderCards() מתוך הממשק ב-index.html ווידוא השלמת הפעולה ללא שגיאות.",
+      "codePath": "index.html"
+    },
+    {
+      "id": "mod_course_content_js",
+      "category": "2. רכיבי ממשק, לשוניות ואינטראקציה (UI & Modals)",
+      "title": "מודול לוגיקה ואינטראקציה (course-content.js)",
+      "description": "בדיקת טעינה ופעולה תקינה של הפונקציות והאינטראקציות בקובץ course-content.js.",
+      "codePath": "course-content.js"
+    },
+    {
+      "id": "mod_networks_content_js",
+      "category": "2. רכיבי ממשק, לשוניות ואינטראקציה (UI & Modals)",
+      "title": "מודול לוגיקה ואינטראקציה (networks-content.js)",
+      "description": "בדיקת טעינה ופעולה תקינה של הפונקציות והאינטראקציות בקובץ networks-content.js.",
+      "codePath": "networks-content.js"
+    },
+    {
+      "id": "mod_visual_labs_js",
+      "category": "2. רכיבי ממשק, לשוניות ואינטראקציה (UI & Modals)",
+      "title": "מודול לוגיקה ואינטראקציה (visual-labs.js)",
+      "description": "בדיקת טעינה ופעולה תקינה של הפונקציות והאינטראקציות בקובץ visual-labs.js.",
+      "codePath": "visual-labs.js"
+    },
+    {
+      "id": "srv_course_content_js",
+      "category": "3. שרת, נקודות קצה ו-API (Backend & Services)",
+      "title": "שירות / מודול מערכת: course-content.js",
+      "description": "בדיקת הרצה, לוגיקה ותקינות פעולת המודול course-content.js ללא שגיאות זמן ריצה.",
+      "codePath": "course-content.js"
+    },
+    {
+      "id": "srv_networks_content_js",
+      "category": "3. שרת, נקודות קצה ו-API (Backend & Services)",
+      "title": "שירות / מודול מערכת: networks-content.js",
+      "description": "בדיקת הרצה, לוגיקה ותקינות פעולת המודול networks-content.js ללא שגיאות זמן ריצה.",
+      "codePath": "networks-content.js"
+    },
+    {
+      "id": "ep_server_py_api_status",
+      "category": "3. שרת, נקודות קצה ו-API (Backend & Services)",
+      "title": "נקודת קצה בשרת: /api/status (server.py)",
+      "description": "בדיקת תגובת השרת לנתיב /api/status בקובץ server.py ווידוא החזרת תשובה תקינה ללא חריגות.",
+      "codePath": "server.py"
+    },
+    {
+      "id": "ep_server_py_api_data",
+      "category": "3. שרת, נקודות קצה ו-API (Backend & Services)",
+      "title": "נקודת קצה בשרת: /api/data (server.py)",
+      "description": "בדיקת תגובת השרת לנתיב /api/data בקובץ server.py ווידוא החזרת תשובה תקינה ללא חריגות.",
+      "codePath": "server.py"
+    },
+    {
+      "id": "ep_server_py_api_tasks_toggle",
+      "category": "3. שרת, נקודות קצה ו-API (Backend & Services)",
+      "title": "נקודת קצה בשרת: /api/tasks/toggle (server.py)",
+      "description": "בדיקת תגובת השרת לנתיב /api/tasks/toggle בקובץ server.py ווידוא החזרת תשובה תקינה ללא חריגות.",
+      "codePath": "server.py"
+    },
+    {
+      "id": "ep_server_py_api_tasks_add",
+      "category": "3. שרת, נקודות קצה ו-API (Backend & Services)",
+      "title": "נקודת קצה בשרת: /api/tasks/add (server.py)",
+      "description": "בדיקת תגובת השרת לנתיב /api/tasks/add בקובץ server.py ווידוא החזרת תשובה תקינה ללא חריגות.",
+      "codePath": "server.py"
+    },
+    {
+      "id": "ep_server_py_api_tasks_delete",
+      "category": "3. שרת, נקודות קצה ו-API (Backend & Services)",
+      "title": "נקודת קצה בשרת: /api/tasks/delete (server.py)",
+      "description": "בדיקת תגובת השרת לנתיב /api/tasks/delete בקובץ server.py ווידוא החזרת תשובה תקינה ללא חריגות.",
+      "codePath": "server.py"
+    },
+    {
+      "id": "ep_server_py_api_chapters_status",
+      "category": "3. שרת, נקודות קצה ו-API (Backend & Services)",
+      "title": "נקודת קצה בשרת: /api/chapters/status (server.py)",
+      "description": "בדיקת תגובת השרת לנתיב /api/chapters/status בקובץ server.py ווידוא החזרת תשובה תקינה ללא חריגות.",
+      "codePath": "server.py"
+    },
+    {
+      "id": "ep_server_py_api_notes_personal",
+      "category": "3. שרת, נקודות קצה ו-API (Backend & Services)",
+      "title": "נקודת קצה בשרת: /api/notes/personal (server.py)",
+      "description": "בדיקת תגובת השרת לנתיב /api/notes/personal בקובץ server.py ווידוא החזרת תשובה תקינה ללא חריגות.",
+      "codePath": "server.py"
+    },
+    {
+      "id": "ep_server_py_api_networks_homework",
+      "category": "3. שרת, נקודות קצה ו-API (Backend & Services)",
+      "title": "נקודת קצה בשרת: /api/networks/homework (server.py)",
+      "description": "בדיקת תגובת השרת לנתיב /api/networks/homework בקובץ server.py ווידוא החזרת תשובה תקינה ללא חריגות.",
+      "codePath": "server.py"
+    },
+    {
+      "id": "pyfn_server_py_load_homework",
+      "category": "3. שרת, נקודות קצה ו-API (Backend & Services)",
+      "title": "פונקציית שרת / מנוע: Load Homework (load_homework)",
+      "description": "בדיקת הרצת הפונקציה load_homework() במודול server.py ווידוא פלט תקין.",
+      "codePath": "server.py"
+    },
+    {
+      "id": "pyfn_server_py_save_homework",
+      "category": "3. שרת, נקודות קצה ו-API (Backend & Services)",
+      "title": "פונקציית שרת / מנוע: Save Homework (save_homework)",
+      "description": "בדיקת הרצת הפונקציה save_homework() במודול server.py ווידוא פלט תקין.",
+      "codePath": "server.py"
+    },
+    {
+      "id": "pyfn_server_py_check_pizza_luigi",
+      "category": "3. שרת, נקודות קצה ו-API (Backend & Services)",
+      "title": "פונקציית שרת / מנוע: Check Pizza Luigi (check_pizza_luigi)",
+      "description": "בדיקת הרצת הפונקציה check_pizza_luigi() במודול server.py ווידוא פלט תקין.",
+      "codePath": "server.py"
+    },
+    {
+      "id": "pyfn_server_py_list_markdown_notes",
+      "category": "3. שרת, נקודות קצה ו-API (Backend & Services)",
+      "title": "פונקציית שרת / מנוע: List Markdown Notes (list_markdown_notes)",
+      "description": "בדיקת הרצת הפונקציה list_markdown_notes() במודול server.py ווידוא פלט תקין.",
+      "codePath": "server.py"
+    },
+    {
+      "id": "pyfn_server_py_list_course_pdfs",
+      "category": "3. שרת, נקודות קצה ו-API (Backend & Services)",
+      "title": "פונקציית שרת / מנוע: List Course Pdfs (list_course_pdfs)",
+      "description": "בדיקת הרצת הפונקציה list_course_pdfs() במודול server.py ווידוא פלט תקין.",
+      "codePath": "server.py"
+    },
+    {
+      "id": "srv_server_py",
+      "category": "3. שרת, נקודות קצה ו-API (Backend & Services)",
+      "title": "שירות / מודול מערכת: server.py",
+      "description": "בדיקת הרצה, לוגיקה ותקינות פעולת המודול server.py ללא שגיאות זמן ריצה.",
+      "codePath": "server.py"
+    },
+    {
+      "id": "srv_visual_labs_js",
+      "category": "3. שרת, נקודות קצה ו-API (Backend & Services)",
+      "title": "שירות / מודול מערכת: visual-labs.js",
+      "description": "בדיקת הרצה, לוגיקה ותקינות פעולת המודול visual-labs.js ללא שגיאות זמן ריצה.",
+      "codePath": "visual-labs.js"
+    },
+    {
+      "id": "sec_tls_https_wss",
+      "category": "4. אבטחת מידע, הצפנה והגנת נתונים (Security & Encryption)",
+      "title": "הצפנת תעבורת רשת וחיבורים מאובטחים (HTTPS / TLS / WSS)",
+      "description": "וידוא שכל קריאות ה-API, ה-WebSockets והעברת הנתונים ב-Limudim מתבצעות בפרוטוקול מוצפן (HTTPS/WSS) ללא תוכן מעורב (Mixed Content) או שליחת מידע רגיש בטקסט גלוי.",
+      "codePath": "server.py"
+    },
+    {
+      "id": "sec_api_keys_and_secrets",
+      "category": "4. אבטחת מידע, הצפנה והגנת נתונים (Security & Encryption)",
+      "title": "הגנת מפתחות API, טוקנים וסודות מערכת (Zero Exposed Secrets)",
+      "description": "בדיקה שמפתחות פרטיים (API Keys, Tokens, DB Credentials) שמורים בקבצי סביבה מוגנים בשרת בלבד, מוחרגים ב-.gitignore, ואינם חשופים בקוד הלקוח (Bundle / Source).",
+      "codePath": "package.json"
+    },
+    {
+      "id": "sec_data_encryption_at_rest",
+      "category": "4. אבטחת מידע, הצפנה והגנת נתונים (Security & Encryption)",
+      "title": "הצפנת מידע רגיש, סיסמאות ואחסון מקומי (Encryption at Rest / Hashing / DPAPI)",
+      "description": "וידוא שסיסמאות, טוקנים ונתונים רגישים מוצפנים (AES-GCM / DPAPI / bcrypt / SHA-256) ואינם נשמרים בטקסט גלוי (Plaintext) ב-localStorage, בקבצי קונפיגורציה או במסד הנתונים.",
+      "codePath": "server.py"
+    },
+    {
+      "id": "sec_auth_and_session_tokens",
+      "category": "4. אבטחת מידע, הצפנה והגנת נתונים (Security & Encryption)",
+      "title": "אימות משתמשים, תוקף טוקנים (JWT / Session) ונעילת גישה לא מורשית (IDOR)",
+      "description": "בדיקה שנתיבים מוגנים ופעולות ניהול דורשים אימות תקף, שטוקנים פגי תוקף נדחים כראוי, ושאין אפשרות לעקוף מסך התחברות או לגשת לנתוני משתמש אחר.",
+      "codePath": "server.py"
+    },
+    {
+      "id": "sec_db_rules_and_rbac",
+      "category": "4. אבטחת מידע, הצפנה והגנת נתונים (Security & Encryption)",
+      "title": "הרשאות גישה למסד נתונים ובקרת תפקידים (DB Security Rules & RBAC)",
+      "description": "בדיקה שחוקי הגישה למסד הנתונים (Firestore Rules / SQL / API Middleware) אוכפים הפרדת הרשאות מלאה ומונעים קריאה או כתיבה ללא הרשאה מתאימה.",
+      "codePath": "package.json"
+    },
+    {
+      "id": "sec_input_sanitization_xss_injection",
+      "category": "4. אבטחת מידע, הצפנה והגנת נתונים (Security & Encryption)",
+      "title": "סינון קלט והגנה מפני הזרקות קוד (XSS / SQLi / Command Injection / Path Traversal)",
+      "description": "הזנת תווים מיוחדים ותגיות סקריפט בשדות חיפוש וטפסים ווידוא שכל קלט עובר סינון ואימות (Sanitization & Validation) בצד לקוח ובצד שרת.",
+      "codePath": "server.py"
+    },
+    {
+      "id": "sec_cors_headers_and_uploads",
+      "category": "4. אבטחת מידע, הצפנה והגנת נתונים (Security & Encryption)",
+      "title": "מדיניות CORS, כותרות אבטחה (CSP / HSTS) ובדיקת קבצים מועלים",
+      "description": "וידוא שהשרת אינו פתוח ל-CORS פרוץ, שכותרות האבטחה מוגדרות כראוי, ושכל העלאת קובץ בודקת סוג וגודל קובץ מותרים.",
+      "codePath": "server.py"
+    },
+    {
+      "id": "sec_privacy_and_error_leakage",
+      "category": "4. אבטחת מידע, הצפנה והגנת נתונים (Security & Encryption)",
+      "title": "הגנת פרטיות ואי-חשיפת מידע טכני בהודעות שגיאה (Safe Error Handling)",
+      "description": "וידוא שהודעות שגיאה למשתמש אינן חושפות Stack Trace או נתיבי שרת פנימיים, ושמנגנוני נעילה והגנת פרטיות פועלים כראוי.",
+      "codePath": "server.py"
+    },
+    {
+      "id": "qa_rtl_and_ui_layout",
+      "category": "5. נתונים, ביצועים ותאימות מערכת",
+      "title": "תקינות תצוגה, יישור לימין (RTL), פונטים ומצב כהה / בהיר",
+      "description": "בדיקה ויזואלית מלאה של Limudim: היעדר גלישה אופקית, ניגודיות צבעים ברורה ויישור תקין של כל הטבלאות והכפתורים.",
+      "codePath": "server.py"
+    },
+    {
+      "id": "qa_buttons_and_forms_e2e",
+      "category": "5. נתונים, ביצועים ותאימות מערכת",
+      "title": "בדיקת כל הכפתורים, הטפסים וחיוויי השגיאה / הצלחה (End-to-End)",
+      "description": "מעבר על הכפתורים והטפסים המרכזיים במערכת ווידוא שכל לחיצה מבצעת את הפעולה הצפויה ומציגה חיווי ברור למשתמש.",
+      "codePath": "server.py"
+    },
+    {
+      "id": "qa_console_and_network_clean",
+      "category": "5. נתונים, ביצועים ותאימות מערכת",
+      "title": "היעדר שגיאות קונסול (Console Errors) ובקשות רשת כושלות (4xx/5xx)",
+      "description": "פתיחת DevTools (F12) בזמן שימוש במערכת ווידוא שאין שגיאות JavaScript, חריגות Unhandled Promise או קריאות API שנכשלות.",
+      "codePath": "server.py"
+    }
+  ],
+  "qa_matrix": {
+    "web": {},
+    "windows": {}
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "hosting": {
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**",
+      "**/__pycache__/**",
+      "server.py"
+    ],
+    "rewrites": [
+      {
+        "source": "/api/data",
+        "destination": "/api-data.json"
+      },
+      {
+        "source": "/api/status",
+        "destination": "/api-status.json"
+      }
+    ],
+    "headers": [
+      {
+        "source": "**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0"
+          }
+        ]
+      }
+    ]
+  }
+}

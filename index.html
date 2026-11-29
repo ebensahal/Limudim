@@ -1,0 +1,2844 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>פורטל הלימודים | אילן בן סהל</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Heebo:wght@400;500;600;700;800&family=Rubik:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --bg-main: #f4f7fb;
+      --topbar: #061322;
+      --sidebar: #0a1f35;
+      --navy-950: #061322;
+      --navy-900: #0a1f35;
+      --navy-800: #0f2d4a;
+      --card: #ffffff;
+      --bg-card: #ffffff;
+      --subtle: #f8fafc;
+      --bg-subtle: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-secondary: #334155;
+      --muted: #64748b;
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --primary-soft: #e0f2fe;
+      --primary-light: #e0f2fe;
+      --green: #0d9488;
+      --green-soft: #ccfbf1;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --red: #e11d48;
+      --red-soft: #ffe4e6;
+      --purple: #6d28d9;
+      --purple-soft: #f5f3ff;
+      --radius: 10px;
+      --radius-sm: 6px;
+      --shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 28px -6px rgba(15, 23, 42, 0.08);
+    }
+
+    body.dark {
+      --bg: #0b1120;
+      --bg-main: #0b1120;
+      --topbar: #061322;
+      --sidebar: #0a1f35;
+      --navy-950: #061322;
+      --navy-900: #f8fafc;
+      --navy-800: #1e293b;
+      --card: #111827;
+      --bg-card: #111827;
+      --subtle: #1e293b;
+      --bg-subtle: #1e293b;
+      --border: #26354d;
+      --border-strong: #334155;
+      --text: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-dark: #7dd3fc;
+      --primary-soft: rgba(56, 189, 248, 0.16);
+      --primary-light: rgba(56, 189, 248, 0.16);
+      --green: #2dd4bf;
+      --green-soft: rgba(45, 212, 191, 0.14);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.14);
+      --red: #fb7185;
+      --red-soft: rgba(251, 113, 133, 0.15);
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.15);
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Heebo", "Segoe UI", sans-serif;
+      background: var(--bg-main);
+      color: var(--text);
+      direction: rtl;
+      text-align: right;
+      font-size: 16px;
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: "Rubik", "Heebo", sans-serif;
+      margin: 0;
+      line-height: 1.3;
+    }
+
+    /* =========================================================================
+       GMAR EXECUTIVE HEADER & STAGE SIDEBAR LAYOUT
+       ========================================================================= */
+    header.app-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 500;
+      height: 64px;
+      background: #061322;
+      color: #ffffff;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #1e3a5f;
+      box-shadow: 0 4px 20px rgba(6, 19, 34, 0.25);
+      gap: 16px;
+    }
+
+    .deck-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .deck-logo-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #0284c7 0%, #0d9488 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Fira Code", monospace;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .deck-brand-title {
+      font-family: "Rubik", sans-serif;
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+    }
+
+    .deck-brand-sub {
+      font-size: 0.75rem;
+      color: #94a3b8;
+    }
+
+    .deck-header-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hdr-btn {
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.07);
+      color: #f8fafc;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+    .hdr-btn:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: rgba(255, 255, 255, 0.3);
+      color: #ffffff;
+    }
+    .hdr-btn.active {
+      background: rgba(2, 132, 199, 0.28);
+      border-color: #38bdf8;
+      color: #7dd3fc;
+    }
+    .hdr-btn.exam-pulse {
+      background: linear-gradient(135deg, rgba(13, 148, 136, 0.35) 0%, rgba(2, 132, 199, 0.35) 100%);
+      border-color: #2dd4bf;
+      color: #ccfbf1;
+    }
+
+    /* MAIN 2-COLUMN WORKSPACE WITH RIGHT DARK NAVY STAGE SIDEBAR */
+    .layout {
+      display: flex;
+      min-height: calc(100vh - 64px);
+    }
+
+    aside.sidebar {
+      width: 310px;
+      flex-shrink: 0;
+      background: #0a1f35;
+      color: #e2e8f0;
+      border-left: 1px solid #1e3a5f;
+      position: sticky;
+      top: 64px;
+      height: calc(100vh - 64px);
+      overflow-y: auto;
+      padding: 16px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .sidebar-sec-title {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #64748b;
+      padding: 6px 8px;
+      margin-bottom: 4px;
+    }
+
+    .stage-nav-item {
+      width: 100%;
+      background: transparent;
+      border: 1px solid transparent;
+      color: #cbd5e1;
+      font-family: inherit;
+      text-align: right;
+      padding: 9px 11px;
+      border-radius: 8px;
+      margin-bottom: 4px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.16s ease;
+    }
+    .stage-nav-item:hover {
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+    }
+    .stage-nav-item.active {
+      background: linear-gradient(90deg, rgba(2, 132, 199, 0.28) 0%, rgba(2, 132, 199, 0.1) 100%);
+      border-color: #0284c7;
+      color: #ffffff;
+    }
+
+    .stage-num-box {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #94a3b8;
+      font-family: "Fira Code", monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .stage-nav-item.active .stage-num-box {
+      background: #0284c7;
+      color: #ffffff;
+    }
+
+    .stage-nav-text {
+      flex: 1;
+      min-width: 0;
+    }
+    .stage-nav-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .stage-nav-sub {
+      font-size: 0.72rem;
+      color: #64748b;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .stage-nav-item.active .stage-nav-sub {
+      color: #7dd3fc;
+    }
+
+    .st-badge {
+      font-size: 0.7rem;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .st-badge.done { background: rgba(13, 148, 136, 0.22); color: #5eead4; }
+    .st-badge.now { background: rgba(217, 119, 6, 0.25); color: #fcd34d; }
+
+    /* MAIN STAGE CANVAS */
+    main.stage {
+      flex: 1;
+      min-width: 0;
+      padding: 28px 34px 70px;
+      overflow-y: auto;
+    }
+
+    .stage-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 1024px) {
+      header.app-topbar { height: auto; padding: 10px 14px; flex-wrap: wrap; }
+      .layout { flex-direction: column; }
+      aside.sidebar { width: 100%; height: auto; position: static; border-left: none; border-bottom: 1px solid #1e3a5f; }
+      main.stage { padding: 18px 14px 60px; }
+    }
+
+    /* =========================================================================
+       GMAR INFOGRAPHIC & EXECUTIVE DECK COMPONENTS
+       ========================================================================= */
+    .deck-stage-block {
+      margin-bottom: 36px;
+    }
+
+    .stage-hero-banner {
+      background: linear-gradient(135deg, #061322 0%, #0c2d48 60%, #0369a1 100%);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 30px 34px 24px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+    }
+
+    .stage-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #7dd3fc;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    .stage-main-title {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .stage-main-lead {
+      font-size: 1rem;
+      color: #cbd5e1;
+      max-width: 900px;
+      margin: 0;
+    }
+
+    .hero-metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    @media (max-width: 860px) {
+      .hero-metrics-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .hero-tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .hero-tab-btn {
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 8px 15px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.07);
+      color: #cbd5e1;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .hero-tab-btn:hover {
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+    }
+    .hero-tab-btn.active {
+      background: #0284c7;
+      border-color: #38bdf8;
+      color: #ffffff;
+      font-weight: 800;
+    }
+
+    /* 4-Step Pipeline Grid (Exact Gmar Style) */
+    .pipeline-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    @media (max-width: 960px) {
+      .pipeline-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+      }
+    }
+    @media (max-width: 600px) {
+      .pipeline-grid {
+        grid-template-columns: 1fr !important;
+      }
+    }
+
+    .pipeline-node {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 18px 18px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+    }
+
+    .pipeline-step-num {
+      font-family: "Fira Code", monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 2px 8px;
+      border-radius: 4px;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+
+    .pipeline-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .pipeline-desc {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    /* Executive Info Cards & Diamond Point Grid */
+    .info-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .info-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 920px) {
+      .info-grid-2, .info-grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .info-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .info-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .auth-badge {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .diamond-point-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--subtle);
+      padding: 11px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .clean-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .stage-footer-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-strong);
+    }
+
+    .stage-step-btn {
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 800;
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .stage-step-btn:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+    .stage-step-btn.primary {
+      background: #0a1f35;
+      border-color: #0a1f35;
+      color: #ffffff;
+    }
+    .stage-step-btn.primary:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+
+    /* STRUCTURED LESSON PLAYER STYLES */
+    .lesson-hero-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px 26px 0;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .lesson-main-title {
+      font-size: 1.55rem;
+      color: var(--text);
+      margin: 4px 0 6px;
+    }
+
+    .lesson-main-sub {
+      margin: 0 0 16px;
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      line-height: 1.65;
+    }
+
+    .lesson-tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+
+    .lesson-tab-btn {
+      padding: 10px 16px;
+      border: none;
+      border-bottom: 3px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .lesson-tab-btn:hover {
+      color: var(--text);
+      background: var(--subtle);
+      border-radius: 6px 6px 0 0;
+    }
+    .lesson-tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+      background: var(--primary-soft);
+      border-radius: 6px 6px 0 0;
+    }
+
+    .lesson-callout {
+      background: var(--amber-soft);
+      border: 1px solid rgba(180, 83, 9, 0.25);
+      border-right: 4px solid var(--amber);
+      color: var(--text);
+      padding: 14px 18px;
+      border-radius: 8px;
+      margin-bottom: 18px;
+      font-size: 0.95rem;
+    }
+    .lesson-callout-title {
+      font-weight: 800;
+      color: var(--amber);
+      margin-bottom: 4px;
+      font-size: 0.92rem;
+    }
+
+    .lesson-units-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .lesson-unit-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .lesson-unit-head {
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .lesson-unit-head h3 {
+      font-size: 1.16rem;
+      color: var(--text);
+      margin-top: 4px;
+    }
+
+    .lesson-step-badge {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 2px 9px;
+      border-radius: 5px;
+    }
+
+    .lesson-unit-list {
+      margin: 0;
+      padding-right: 20px;
+    }
+    .lesson-unit-list li {
+      margin-bottom: 10px;
+      color: var(--text-secondary);
+      font-size: 0.97rem;
+      line-height: 1.75;
+    }
+    .lesson-unit-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .clean-study-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      text-align: right;
+    }
+    .clean-study-table th,
+    .clean-study-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .clean-study-table th {
+      background: #f1f5f9;
+      color: var(--text);
+      font-weight: 800;
+      border-bottom: 2px solid var(--border-strong);
+    }
+    body.dark .clean-study-table th {
+      background: #1e293b;
+    }
+
+    .lesson-bottom-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 16px 20px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-top: 18px;
+    }
+
+    .chapter-pager {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .quiz-explain-box {
+      margin-top: 8px;
+      padding: 10px 14px;
+      border-radius: 6px;
+      background: var(--green-soft);
+      color: var(--green);
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+
+    /* SHARED CARDS & CONTROLS */
+    .v-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .v-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .v-card-head h3 {
+      font-size: 1.2rem;
+      margin-top: 4px;
+    }
+
+    .v-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 5px;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+    .v-chip.blue { background: var(--primary-soft); color: var(--primary); }
+    .v-chip.green { background: var(--green-soft); color: var(--green); }
+    .v-chip.amber { background: var(--amber-soft); color: var(--amber); }
+    .v-chip.red { background: var(--red-soft); color: var(--red); }
+    .v-chip.purple { background: var(--purple-soft); color: var(--purple); }
+
+    .v-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 15px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.89rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .v-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .v-btn.primary { background: var(--primary); border-color: var(--primary); color: #ffffff; }
+    .v-btn.primary:hover { opacity: 0.92; color: #ffffff; }
+
+    .mode-switch {
+      display: inline-flex;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .sw-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 5px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .sw-btn.active-red { background: var(--red-soft); color: var(--red); }
+    .sw-btn.active-green { background: var(--green-soft); color: var(--green); }
+    .sw-btn.active-amber { background: var(--amber-soft); color: var(--amber); }
+
+    .done-pill { background: var(--green-soft); color: var(--green); font-size: 0.78rem; font-weight: 800; padding: 3px 10px; border-radius: 5px; }
+
+    .split-playground {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+    @media (max-width: 860px) { .split-playground { grid-template-columns: 1fr; } }
+
+    .takeaway-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .tk-card {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+    }
+    .tk-card h4 { font-size: 1rem; margin-bottom: 8px; color: var(--primary); }
+    .tk-card p, .tk-card li { font-size: 0.91rem; color: var(--text-secondary); }
+
+    code {
+      font-family: "Fira Code", Consolas, monospace;
+      background: rgba(29, 78, 216, 0.09);
+      color: var(--primary);
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 0.88em;
+      direction: ltr;
+      unicode-bidi: embed;
+    }
+
+    .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .preset-pill {
+      padding: 7px 13px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--subtle);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .preset-pill.active { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+
+    .q-opt {
+      width: 100%;
+      text-align: right;
+      padding: 11px 14px;
+      margin-bottom: 8px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--subtle);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.93rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.13s ease;
+    }
+    .q-opt:hover { border-color: var(--primary); background: var(--primary-soft); }
+    .q-opt.correct { background: var(--green-soft); border-color: var(--green); color: var(--green); font-weight: 800; }
+    .q-opt.wrong { background: var(--red-soft); border-color: var(--red); color: var(--red); }
+
+    .input-ui {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--subtle);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.93rem;
+    }
+
+    /* WebSec interactive simulator styles */
+    .mock-browser {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .mock-bar {
+      background: #e2e8f0;
+      color: #1e293b;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.82rem;
+    }
+    body.dark .mock-bar { background: #1e293b; color: #e2e8f0; }
+    .dots { display: inline-flex; gap: 5px; }
+    .dots i { width: 9px; height: 9px; border-radius: 50%; background: #94a3b8; display: inline-block; }
+    .dots i:nth-child(1) { background: #ef4444; }
+    .dots i:nth-child(2) { background: #f59e0b; }
+    .dots i:nth-child(3) { background: #22c55e; }
+    .mock-url {
+      background: #ffffff;
+      color: #0f172a;
+      padding: 3px 10px;
+      border-radius: 5px;
+      font-family: Consolas, monospace;
+      direction: ltr;
+      font-size: 0.8rem;
+      flex: 1;
+      text-align: left;
+    }
+    .editable-url {
+      background: #ffffff;
+      color: #0f172a;
+      padding: 3px 10px;
+      border-radius: 5px;
+      font-family: Consolas, monospace;
+      display: flex;
+      align-items: center;
+      flex: 1;
+      border: 1px solid #3b82f6;
+    }
+    .editable-url input {
+      border: none;
+      background: #fef3c7;
+      color: #b45309;
+      font-weight: 800;
+      font-family: Consolas, monospace;
+      width: 52px;
+      padding: 2px 5px;
+      border-radius: 4px;
+      font-size: 0.86rem;
+    }
+    .balance-pill {
+      background: #047857;
+      color: #fff;
+      padding: 2px 9px;
+      border-radius: 5px;
+      font-weight: 800;
+      font-size: 0.78rem;
+    }
+    .mock-body { padding: 14px; flex: 1; }
+    .pizza-mini-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+    .vip-check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 6px;
+      background: var(--subtle);
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+    .vip-check-row.locked { opacity: 0.52; cursor: not-allowed; }
+    .buy-btn {
+      background: #eab308;
+      color: #1e293b;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .mini-alert {
+      padding: 8px 11px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      margin-top: 8px;
+      font-weight: 600;
+    }
+    .mini-alert.ok { background: var(--amber-soft); color: var(--amber); border: 1px solid rgba(180,83,9,0.25); }
+    .mini-alert.safe { background: var(--green-soft); color: var(--green); border: 1px solid rgba(4,120,87,0.25); }
+
+    .mock-devtools {
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 8px;
+      overflow: hidden;
+      color: #e2e8f0;
+      display: flex;
+      flex-direction: column;
+    }
+    .dt-tabs {
+      background: #1e293b;
+      padding: 8px 12px;
+      display: flex;
+      gap: 12px;
+      font-size: 0.8rem;
+      direction: ltr;
+      color: #94a3b8;
+    }
+    .dt-tabs span.active {
+      color: #38bdf8;
+      font-weight: 700;
+      border-bottom: 2px solid #38bdf8;
+      padding-bottom: 2px;
+    }
+    .dt-code {
+      padding: 16px;
+      font-family: Consolas, monospace;
+      font-size: 0.85rem;
+      direction: ltr;
+      text-align: left;
+      line-height: 1.7;
+    }
+    .code-comment { color: #94a3b8; font-size: 0.8rem; direction: rtl; text-align: right; font-family: "Heebo", sans-serif; margin-bottom: 4px; }
+    .inline-hack-btn {
+      background: #ef4444;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      padding: 2px 8px;
+      font-family: Consolas, monospace;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .hacked-ok { color: #34d399; font-weight: 700; }
+    .inline-code-input {
+      width: 62px;
+      background: #fef08a;
+      color: #0f172a;
+      border: 1px solid #38bdf8;
+      border-radius: 4px;
+      font-family: Consolas, monospace;
+      font-weight: 800;
+      padding: 1px 5px;
+      text-align: center;
+    }
+    .cookie-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    .cookie-table th, .cookie-table td { border: 1px solid #334155; padding: 6px 9px; text-align: left; }
+    .cookie-table th { background: #1e293b; color: #94a3b8; }
+    .cookie-table .highlight-row { background: rgba(56, 189, 248, 0.14); }
+    .mini-orders { margin: 0; padding-right: 18px; font-size: 0.88rem; }
+    .mini-orders li { margin-bottom: 6px; }
+
+    .xss-visual-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+    }
+    @media (max-width: 840px) { .xss-visual-grid { grid-template-columns: 1fr; } }
+    .xss-actor {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      text-align: center;
+    }
+    .xss-actor.victim-run { border-color: var(--red); background: var(--red-soft); }
+    .actor-avatar { font-size: 1.8rem; margin-bottom: 4px; }
+    .xss-arrow { font-weight: 800; font-size: 0.82rem; color: var(--primary); }
+    .rel-badge { display: inline-block; font-size: 0.75rem; font-weight: 800; padding: 2px 8px; border-radius: 5px; background: var(--primary-soft); color: var(--primary); }
+    .rel-badge.warn { background: var(--amber-soft); color: var(--amber); }
+    .rel-badge.danger { background: #dc2626; color: #fff; }
+    .inbox-msg-card {
+      background: var(--card);
+      border: 1px solid var(--primary);
+      border-radius: 7px;
+      padding: 10px 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .click-tag { background: var(--primary-soft); color: var(--primary); font-size: 0.78rem; font-weight: 800; padding: 2px 8px; border-radius: 5px; }
+    .fake-browser-dialog {
+      background: #ffffff;
+      color: #0f172a;
+      border: 1px solid #ef4444;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .fbd-head { background: #ef4444; color: #fff; font-size: 0.78rem; font-weight: 700; padding: 6px 12px; direction: ltr; text-align: left; }
+    .fbd-body { padding: 12px; font-weight: 700; font-size: 0.9rem; }
+
+    .worm-stage {
+      display: grid;
+      grid-template-columns: 0.9fr 1.2fr;
+      gap: 18px;
+      align-items: center;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+    }
+    @media (max-width: 820px) { .worm-stage { grid-template-columns: 1fr; } }
+    .worm-counter { font-size: 2.2rem; font-weight: 800; color: var(--purple); font-family: "Rubik", sans-serif; }
+    .worm-nodes { display: flex; flex-wrap: wrap; gap: 8px; }
+    .w-node {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 12px;
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      min-width: 92px;
+    }
+    .w-node.infected {
+      background: var(--purple-soft);
+      border-color: var(--purple);
+      color: var(--purple);
+    }
+
+    .f12-visual-frame {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .f12-topbar { background: #1e293b; padding: 8px 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .f12-tab { background: rgba(56, 189, 248, 0.14); border: 1px solid #38bdf8; color: #e0f2fe; padding: 5px 12px; border-radius: 6px; font-weight: 700; cursor: pointer; font-size: 0.84rem; }
+    .f12-tab.active { background: #38bdf8; color: #0f172a; }
+    .f12-tab-muted { color: #64748b; font-size: 0.82rem; padding: 0 6px; }
+    .f12-mid { border-bottom: 1px solid #334155; cursor: pointer; }
+    .f12-filter-bar { padding: 7px 14px; background: #131c2e; display: flex; align-items: center; gap: 12px; font-size: 0.8rem; color: #cbd5e1; }
+    .f12-filter-pill { background: #1e293b; border: 1px dashed #f59e0b; color: #fde68a; padding: 2px 10px; border-radius: 5px; }
+    .f12-drawer { background: #172136; cursor: pointer; }
+    .f12-drawer.active { outline: 2px solid #f59e0b; background: #1f2a44; }
+    .f12-drawer-tabs { background: #1e293b; padding: 5px 14px; display: flex; gap: 14px; font-size: 0.78rem; color: #94a3b8; }
+    .drawer-active { color: #fbbf24; font-weight: 700; }
+    .f12-explain-card { background: var(--subtle); border: 1px solid var(--border); border-radius: 8px; padding: 16px 18px; }
+
+    .fc-box {
+      width: 100%;
+      text-align: right;
+      font-family: inherit;
+      color: inherit;
+      background: var(--card);
+      border: 2px solid var(--primary);
+      border-radius: 10px;
+      min-height: 220px;
+      padding: 28px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+    }
+    .fc-box.flipped { border-color: var(--green); background: var(--green-soft); }
+
+    .pizza-dock {
+      margin-top: auto;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+    }
+    .pizza-launch {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 6px;
+      background: #dc2626;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.86rem;
+      text-decoration: none;
+      margin-top: 8px;
+    }
+
+    @media print {
+      .app-topbar, .sidebar, .no-print, .lesson-tabs-bar, .chapter-pager, .lesson-bottom-nav {
+        display: none !important;
+      }
+      body, .layout, .stage, .stage-inner {
+        display: block !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: 100% !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .v-card, .lesson-unit-card {
+        box-shadow: none !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+        border: 1px solid #cbd5e1 !important;
+        margin-bottom: 14px !important;
+      }
+    }
+    .topbar-subject-select {
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 7px;
+      border: 1px solid #38bdf8;
+      background: #0a1f35;
+      color: #f8fafc;
+      cursor: pointer;
+      outline: none;
+    }
+    .topbar-subject-select option {
+      background: #061322;
+      color: #f8fafc;
+    }
+
+    .sidebar-subject-box {
+      background: rgba(2, 132, 199, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+
+    .folder-card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .folder-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: border-color 0.16s ease;
+    }
+    .folder-card.active-folder {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .file-row-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      transition: border-color 0.15s ease;
+    }
+    .file-row-card:hover {
+      border-color: var(--primary);
+    }
+  </style>
+</head>
+<body>
+  <!-- SCALABLE EXECUTIVE HEADER -->
+  <header class="app-topbar">
+    <div class="deck-brand">
+      <div class="deck-logo-mark">LM</div>
+      <div>
+        <div class="deck-brand-title">פורטל הלימודים וההכנה לבחינות — אילן בן סהל</div>
+        <div class="deck-brand-sub">הנדסאי תוכנה • מרכז המקצועות, מצגות המרצים, תיקיות הקורסים ומעבדות התרגול</div>
+      </div>
+    </div>
+
+    <div class="deck-header-controls">
+      <button type="button" class="hdr-btn" id="top-tab-catalog" onclick="go('catalog')">
+        🎓 כל המקצועות
+      </button>
+
+      <div style="display:inline-flex; align-items:center; gap:6px;">
+        <label for="topSubjectSelect" style="font-size:0.76rem; color:#94a3b8; font-weight:700;">מקצוע:</label>
+        <select id="topSubjectSelect" class="topbar-subject-select" aria-label="בחירת מקצוע לימוד" onchange="switchCourse(this.value)">
+          <option value="networks">🌐 רשתות תקשורת (714913)</option>
+          <option value="websec">🛡️ אבטחת מידע — WebSec</option>
+        </select>
+      </div>
+
+      <button type="button" class="hdr-btn exam-pulse" id="top-tab-files" onclick="openFilesCenter('all')">
+        📁 קבצים, מצגות ותיקיות <span id="topFilesCountBadge" style="background:rgba(255,255,255,0.2); padding:1px 7px; border-radius:5px; font-size:0.74rem;">17</span>
+      </button>
+
+      <button type="button" class="hdr-btn" id="top-tab-certificates" onclick="go('certificates')" style="border-color:#f59e0b; background:rgba(217,119,6,0.18); color:#fde68a;">
+        🏅 תעודות והסמכות
+      </button>
+
+      <button type="button" class="hdr-btn" id="top-tab-notes" onclick="switchCourse('notes')">
+        📓 משימות ומחברת
+      </button>
+
+      <button type="button" class="hdr-btn" onclick="openLocalFolder('courses')" title="פתח את תיקיית הקורסים והמצגות בסייר Windows">
+        📂 פתח תיקייה במחשב
+      </button>
+
+      <button type="button" class="hdr-btn" onclick="toggleTheme()" id="themeBtn">
+        🌙 מצב כהה
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN 2-COLUMN LAYOUT -->
+  <div class="layout">
+    <aside class="sidebar" id="courseSidebar"></aside>
+
+    <main class="stage">
+      <div class="stage-inner" id="stageInner"></div>
+    </main>
+  </div>
+
+  <script src="/course-content.js"></script>
+  <script src="/visual-labs.js"></script>
+  <script src="/networks-content.js"></script>
+  <script>
+    let appHomework = { courses: [], tasks: [], personal_notes: "", custom_subjects: [] };
+    let appNotes = [];
+    let appPdfs = [];
+    let appFiles = [];
+    let appFolders = [];
+    let appBaseDir = "C:\\Users\\bensa\\Documents\\Antigravity\\BENSAHAL\\HANDESAI\\Limudim";
+    let activeCourse = "networks"; // "networks" | "websec" | "files" | "notes" | "catalog" | custom folder
+    let view = "net-osi-exam";
+
+    // Files & Presentations Hub state
+    let filesFolderFilter = "all"; // "all" | folder name | course key
+    let filesKindFilter = "all"; // "all" | "presentation" | "worksheet" | "summary"
+    let filesSearchQuery = "";
+    let previewFileItem = null; // { type: 'pdf'|'md', title, path, content, rel_path }
+    let showNewFolderModal = false;
+
+    let fcIdx = 0, fcFlip = false;
+    let qIdx = 0, qScore = 0, qDone = false, qPick = -1;
+    let glossQ = "";
+    let pizzaState = { online: false, ready: false };
+
+    function escapeHtml(s) {
+      return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    }
+
+    window.updateXpDisplay = function () {};
+
+    function toggleTheme() {
+      const dark = document.body.classList.toggle("dark");
+      localStorage.setItem("limudim_theme", dark ? "dark" : "light");
+      document.getElementById("themeBtn").textContent = dark ? "☀️ מצב בהיר" : "🌙 מצב כהה";
+    }
+    if (localStorage.getItem("limudim_theme") === "dark") {
+      document.body.classList.add("dark");
+      document.getElementById("themeBtn").textContent = "☀️ מצב בהיר";
+    }
+
+    function getAllSubjectsList() {
+      const base = [
+        {
+          id: "networks",
+          folder: "רשתות תקשורת",
+          icon: "🌐",
+          title: "תקשורת נתונים ורשתות (714913)",
+          shortTitle: "רשתות תקשורת (714913)",
+          lecturer: "דורון קימיה • מה״ט",
+          desc: "פרקים 2–7: רכיבי רשת, ענן, טופולוגיות, P2P מול שרת־לקוח, מודל 7 שכבות ה־OSI, סוגי תווך ותקשורת פיזית, שיטות גישה לתווך (Ethernet, CSMA/CD, Token Ring ותחומי התנגשות/שידור), שליף לבחינה ודף עבודה 100 נק׳.",
+          defaultView: "net-osi-exam"
+        },
+        {
+          id: "websec",
+          folder: "websec-campus-il",
+          icon: "🛡️",
+          title: "אבטחת מידע — WebSec (הושלם ✅)",
+          shortTitle: "אבטחת מידע — WebSec",
+          lecturer: "קמפוס IL • מעבדת Pizza Luigi",
+          desc: "פרקים 1–6 (100% הושלם): פרוטוקול HTTP ועוגיות, זיוף פרמטרים, הזרקת קוד XSS, זיוף בקשות CSRF, גניבת סשן, אתגר הכספת (SQLi) ותעודת סיום רשמית.",
+          defaultView: "ch-6"
+        },
+        {
+          id: "certificates",
+          folder: "תעודות והסמכות",
+          icon: "🏅",
+          title: "תעודות והסמכות — אילן בן סהל",
+          shortTitle: "תעודות והסמכות",
+          lecturer: "קמפוס IL • מערך הסייבר הלאומי • מה״ט",
+          desc: "גלריית תעודות הסיום וההסמכות הרשמיות של אילן בן סהל, כולל צפייה ישירה בקובצי ה־PDF המקוריים, הורדה והדפסה.",
+          defaultView: "certificates"
+        }
+      ];
+      const customs = (appHomework.custom_subjects || []).map(s => ({
+        id: "custom:" + s.folder,
+        folder: s.folder,
+        icon: "📘",
+        title: s.title || s.folder,
+        shortTitle: s.title || s.folder,
+        lecturer: s.platform || "הנדסאי תוכנה",
+        desc: "תיקיית מקצוע למצגות, דפי עבודה, סיכומים וקבצים שהועלו לפורטל.",
+        defaultView: "files"
+      }));
+      return base.concat(customs);
+    }
+
+    function openFilesCenter(folderOrCourse) {
+      activeCourse = "files";
+      view = "files";
+      if (folderOrCourse) {
+        filesFolderFilter = folderOrCourse;
+      }
+      renderTopbar();
+      renderSidebar();
+      renderMain();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    async function openLocalFolder(relPath) {
+      try {
+        await fetch("/api/open-folder?path=" + encodeURIComponent(relPath || ""));
+      } catch (e) {}
+    }
+
+    function switchCourse(courseKey) {
+      if (courseKey === "catalog") {
+        go("catalog");
+        return;
+      }
+      if (courseKey === "certificates") {
+        go("certificates");
+        return;
+      }
+      if (courseKey === "files") {
+        openFilesCenter("all");
+        return;
+      }
+      if (courseKey && courseKey.startsWith("custom:")) {
+        const folderName = courseKey.replace("custom:", "");
+        openFilesCenter(folderName);
+        return;
+      }
+      activeCourse = courseKey;
+      if (courseKey === "networks") {
+        if (!view.startsWith("net-")) {
+          view = "net-osi-exam";
+        }
+      } else if (courseKey === "websec") {
+        if (view.startsWith("net-") || view === "notes" || view === "files" || view === "catalog" || view === "certificates") {
+          view = "ch-6";
+        }
+      } else if (courseKey === "notes") {
+        view = "notes";
+      }
+      renderTopbar();
+      renderSidebar();
+      renderMain();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderTopbar() {
+      const catBtn = document.getElementById("top-tab-catalog");
+      const filesBtn = document.getElementById("top-tab-files");
+      const certsBtn = document.getElementById("top-tab-certificates");
+      const notesBtn = document.getElementById("top-tab-notes");
+      if (catBtn) catBtn.classList.toggle("active", view === "catalog");
+      if (filesBtn) filesBtn.classList.toggle("active", view === "files");
+      if (certsBtn) certsBtn.classList.toggle("active", view === "certificates");
+      if (notesBtn) notesBtn.classList.toggle("active", view === "notes");
+
+      const badge = document.getElementById("topFilesCountBadge");
+      if (badge) {
+        const totalItems = (appFiles.length || appPdfs.length || 0);
+        badge.textContent = totalItems;
+      }
+
+      const sel = document.getElementById("topSubjectSelect");
+      if (sel) {
+        const subjects = getAllSubjectsList();
+        sel.innerHTML = subjects.map(s => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.icon + " " + s.shortTitle)}</option>`).join("");
+        if (activeCourse === "networks" || activeCourse === "websec" || activeCourse === "certificates") {
+          sel.value = activeCourse;
+        } else if (activeCourse === "files" && filesFolderFilter !== "all") {
+          const matchCustom = subjects.find(s => s.folder === filesFolderFilter || s.id === filesFolderFilter);
+          if (matchCustom) sel.value = matchCustom.id;
+        }
+      }
+    }
+
+    function chStatus(num) {
+      const list = (appHomework.courses && appHomework.courses[0] && appHomework.courses[0].chapters) || [];
+      const f = list.find(c => String(c.num) === String(num));
+      return f ? f.status : "todo";
+    }
+
+    function renderSidebar() {
+      const sb = document.getElementById("courseSidebar");
+      if (!sb) return;
+
+      const subjects = getAllSubjectsList();
+      const subjectSwitcherHtml = `
+        <div class="sidebar-subject-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span style="font-size:0.72rem; font-weight:800; color:#7dd3fc;">מעבר מהיר בין מקצועות</span>
+            <button type="button" onclick="go('catalog')" style="background:transparent; border:none; color:#38bdf8; font-size:0.74rem; font-weight:700; cursor:pointer; padding:0;">כל המקצועות ⬅</button>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:5px;">
+            ${subjects.map(s => {
+              const isCurr = (s.id === activeCourse) || (view === "files" && (filesFolderFilter === s.folder || filesFolderFilter === s.id));
+              return `
+                <button type="button" onclick="switchCourse('${escapeHtml(s.id)}')" style="width:100%; text-align:right; font-family:inherit; font-size:0.8rem; font-weight:700; padding:6px 10px; border-radius:6px; border:1px solid ${isCurr ? '#38bdf8' : 'rgba(255,255,255,0.12)'}; background:${isCurr ? 'rgba(2,132,199,0.32)' : 'rgba(255,255,255,0.05)'}; color:#ffffff; cursor:pointer; display:flex; justify-content:space-between; align-items:center;">
+                  <span>${escapeHtml(s.icon + " " + s.shortTitle)}</span>
+                  ${isCurr ? '<span style="font-size:0.7rem; color:#7dd3fc;">פעיל</span>' : ''}
+                </button>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+
+      if (view === "files" || activeCourse === "files") {
+        sb.innerHTML = `
+          <div>
+            ${subjectSwitcherHtml}
+            <div class="sidebar-sec-title">תיקיות המקצועות במחשב</div>
+            <button type="button" class="stage-nav-item ${filesFolderFilter === 'all' ? 'active' : ''}" onclick="filesFolderFilter='all'; renderSidebar(); renderMain();">
+              <span class="stage-num-box">📁</span>
+              <div class="stage-nav-text">
+                <div class="stage-nav-title">כל התיקיות והקבצים</div>
+                <div class="stage-nav-sub">${appFiles.length} מצגות, סיכומים ומסמכים</div>
+              </div>
+            </button>
+
+            ${appFolders.map((f, idx) => {
+              const isAct = filesFolderFilter === f.folder || filesFolderFilter === f.course;
+              return `
+                <button type="button" class="stage-nav-item ${isAct ? 'active' : ''}" onclick="filesFolderFilter='${escapeHtml(f.folder)}'; renderSidebar(); renderMain();">
+                  <span class="stage-num-box">0${idx + 1}</span>
+                  <div class="stage-nav-text">
+                    <div class="stage-nav-title">📂 ${escapeHtml(f.title)}</div>
+                    <div class="stage-nav-sub">${f.files_count} קבצים בתיקיית ${escapeHtml(f.folder)}</div>
+                  </div>
+                </button>
+              `;
+            }).join("")}
+          </div>
+
+          <div style="border-top:1px solid #1e3a5f; padding-top:12px; margin-top:16px; display:flex; flex-direction:column; gap:6px;">
+            <button type="button" class="hdr-btn" style="width:100%; justify-content:center; background:#0284c7; border-color:#38bdf8;" onclick="openLocalFolder('courses')">
+              📂 פתח תיקיית הקורסים ב־Windows
+            </button>
+            <button type="button" class="hdr-btn" style="width:100%; justify-content:center;" onclick="showNewFolderModal=true; renderMain();">
+              ➕ הוסף מקצוע / תיקייה חדשה
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      if (view === "catalog") {
+        sb.innerHTML = `
+          <div>
+            ${subjectSwitcherHtml}
+            <div class="sidebar-sec-title">ניווט בפורטל הלימודים</div>
+            <button type="button" class="stage-nav-item active" onclick="go('catalog')">
+              <span class="stage-num-box">01</span>
+              <div class="stage-nav-text">
+                <div class="stage-nav-title">קטלוג כל המקצועות</div>
+                <div class="stage-nav-sub">ניהול הקורסים והוספת מקצועות</div>
+              </div>
+            </button>
+            <button type="button" class="stage-nav-item" onclick="openFilesCenter('all')">
+              <span class="stage-num-box">02</span>
+              <div class="stage-nav-text">
+                <div class="stage-nav-title">מרכז הקבצים, המצגות והתיקיות</div>
+                <div class="stage-nav-sub">העלאת מצגות ופתיחת תיקיות במחשב</div>
+              </div>
+            </button>
+            <button type="button" class="stage-nav-item" onclick="go('notes')">
+              <span class="stage-num-box">03</span>
+              <div class="stage-nav-text">
+                <div class="stage-nav-title">משימות והמחברת האישית</div>
+                <div class="stage-nav-sub">רשימת מטלות והערות לימוד</div>
+              </div>
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      if (activeCourse === "networks") {
+        const netChs = window.NETWORKS_DATA.chapters || [];
+        const netSubMap = {
+          "2": "Switch/Router • MAC/IP • IaaS/PaaS/SaaS",
+          "3": "Bus • Star • Ring • Mesh n(n-1)/2",
+          "4": "P2P מול שרת־לקוח • connect מול bind",
+          "5": "7 שכבות • PDU • כימוס וקילוף • איתור תקלות",
+          "6": "נחושת UTP/STP • סיב SM/MM • אלחוט וגלים T=1/f",
+          "7": "Ethernet 64–1518B • CSMA/CD • Token Ring • תחומי התנגשות"
+        };
+        const hwStageNum = String(netChs.length + 2).padStart(2, "0");
+        const filesStageNum = String(netChs.length + 3).padStart(2, "0");
+
+        sb.innerHTML = `
+          <div>
+            ${subjectSwitcherHtml}
+            <div class="sidebar-sec-title">רשתות תקשורת (714913) • שלבים 1–${netChs.length + 3}</div>
+
+            <button type="button" class="stage-nav-item ${view === 'net-osi-exam' ? 'active' : ''}" onclick="go('net-osi-exam')">
+              <span class="stage-num-box">01</span>
+              <div class="stage-nav-text">
+                <div class="stage-nav-title">⚡ הכנה מהירה לבחינה — פרקים 5–7</div>
+                <div class="stage-nav-sub">שליף גישה לתווך (7) + תווך פיזי (6) + OSI (5)</div>
+              </div>
+            </button>
+
+            ${netChs.map((c, idx) => {
+              const stageNum = String(idx + 2).padStart(2, "0");
+              const isActive = view === "net-ch-" + c.num;
+              return `
+                <button type="button" class="stage-nav-item ${isActive ? 'active' : ''}" onclick="NETWORKS_STATE.lessonTab='learn'; go('net-ch-${c.num}')">
+                  <span class="stage-num-box">${stageNum}</span>
+                  <div class="stage-nav-text">
+                    <div class="stage-nav-title">פרק ${c.num} • ${c.shortTitle}</div>
+                    <div class="stage-nav-sub">${netSubMap[c.num] || (c.slidesCount + ' שקופיות')}</div>
+                  </div>
+                </button>
+              `;
+            }).join("")}
+
+            <button type="button" class="stage-nav-item ${view === 'net-hw' ? 'active' : ''}" onclick="go('net-hw')">
+              <span class="stage-num-box">${hwStageNum}</span>
+              <div class="stage-nav-text">
+                <div class="stage-nav-title">דף עבודה מסכם (פרקים 2–4)</div>
+                <div class="stage-nav-sub">פתרון מופת מלא 100 נק׳ • הדפסה ו־Word</div>
+              </div>
+            </button>
+
+            <button type="button" class="stage-nav-item" onclick="openFilesCenter('רשתות תקשורת')">
+              <span class="stage-num-box">${filesStageNum}</span>
+              <div class="stage-nav-text">
+                <div class="stage-nav-title">📁 מצגות, קבצים ותיקיית הקורס</div>
+                <div class="stage-nav-sub">כל מצגות ה־PDF (פרקים 2–7), העלאה וסיכומים</div>
+              </div>
+            </button>
+          </div>
+
+          <div style="border-top:1px solid #1e3a5f; padding-top:12px; margin-top:16px; display:flex; flex-direction:column; gap:6px;">
+            <button type="button" class="hdr-btn" style="width:100%; justify-content:center; background:#0284c7; border-color:#38bdf8;" onclick="openFilesCenter('רשתות תקשורת')">
+              📁 כל מצגות וקבצי רשתות תקשורת
+            </button>
+            <button type="button" class="hdr-btn" style="width:100%; justify-content:center;" onclick="openLocalFolder('courses/רשתות תקשורת')">
+              📂 פתח תיקיית רשתות בסייר Windows
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      if (activeCourse === "websec") {
+        const names = {
+          "1": { title: "פרק 1 • HTTP ועוגיות", sub: "בקשות, תגובות, Headers ו־Cookies" },
+          "2": { title: "פרק 2 • זיוף פרמטרים", sub: "User-Agent • VIP • שדה נסתר ו־IDOR" },
+          "3": { title: "פרק 3 • הזרקת קוד XSS", sub: "Stored • Reflected • DOM והגנת Escaping" },
+          "4": { title: "פרק 4 • מתקפת CSRF", sub: "זיוף בקשות GET/POST • המקרה של דורה" },
+          "5": { title: "פרק 5 • גניבת סשן", sub: "Session Hijacking • HttpOnly ו־Secure" },
+          "6": { title: "פרק 6 • הגנות מסכמות", sub: "עקרונות פיתוח מאובטח (Secure Coding)" }
+        };
+        const chs = (window.WEBSEC_CONTENT && window.WEBSEC_CONTENT.chapters) || [];
+        const pStatus = pizzaState.ready
+          ? "🟢 Pizza Luigi פעיל ומוכן"
+          : (pizzaState.online ? "🟡 Pizza Luigi עולה..." : "⚪ Pizza Luigi כבוי");
+
+        sb.innerHTML = `
+          <div>
+            ${subjectSwitcherHtml}
+            <div class="sidebar-sec-title">פרקי קורס WebSec (1–6)</div>
+            ${chs.map(c => {
+              const info = names[c.num] || { title: c.title, sub: "קמפוס IL" };
+              const isActive = view === "ch-" + c.num;
+              return `
+                <button type="button" class="stage-nav-item ${isActive ? 'active' : ''}" onclick="go('ch-${c.num}')">
+                  <span class="stage-num-box">0${c.num}</span>
+                  <div class="stage-nav-text">
+                    <div class="stage-nav-title">${info.title}</div>
+                    <div class="stage-nav-sub">${info.sub}</div>
+                  </div>
+                </button>
+              `;
+            }).join("")}
+
+            <div class="sidebar-sec-title" style="margin-top:10px;">כלי עזר, קבצים וסימולטורים (7–11)</div>
+            <button type="button" class="stage-nav-item ${view === 'f12' ? 'active' : ''}" onclick="go('f12')">
+              <span class="stage-num-box">07</span>
+              <div class="stage-nav-text">
+                <div class="stage-nav-title">מפת F12 אינטראקטיבית</div>
+                <div class="stage-nav-sub">Elements • Network • Cookies • Conditions</div>
+              </div>
+            </button>
+            <button type="button" class="stage-nav-item ${view === 'quiz' ? 'active' : ''}" onclick="go('quiz')">
+              <span class="stage-num-box">08</span>
+              <div class="stage-nav-text">
+                <div class="stage-nav-title">חידון חזרה רב־ברירה</div>
+                <div class="stage-nav-sub">בדיקת ידע עם ניקוד והסברים</div>
+              </div>
+            </button>
+            <button type="button" class="stage-nav-item ${view === 'cards' ? 'active' : ''}" onclick="go('cards')">
+              <span class="stage-num-box">09</span>
+              <div class="stage-nav-text">
+                <div class="stage-nav-title">כרטיסיות שינון מתהפכות</div>
+                <div class="stage-nav-sub">חזרה מהירה על מושגי סייבר</div>
+              </div>
+            </button>
+            <button type="button" class="stage-nav-item ${view === 'glossary' ? 'active' : ''}" onclick="go('glossary')">
+              <span class="stage-num-box">10</span>
+              <div class="stage-nav-text">
+                <div class="stage-nav-title">מילון מונחי סייבר</div>
+                <div class="stage-nav-sub">חיפוש מהיר של מונחים ודוגמאות</div>
+              </div>
+            </button>
+            <button type="button" class="stage-nav-item" onclick="openFilesCenter('websec-campus-il')">
+              <span class="stage-num-box">11</span>
+              <div class="stage-nav-text">
+                <div class="stage-nav-title">📁 מצגות, דפי פרקים ותיקיית WebSec</div>
+                <div class="stage-nav-sub">כל קבצי ה־PDF ותיעוד מפגשי המעבדה</div>
+              </div>
+            </button>
+          </div>
+
+          <div style="border-top:1px solid #1e3a5f; padding-top:12px; margin-top:16px; display:flex; flex-direction:column; gap:6px;">
+            <div class="sidebar-sec-title" style="padding:0; margin-bottom:2px;">${pStatus}</div>
+            <button type="button" class="hdr-btn" style="width:100%; justify-content:center; background:#d97706; border-color:#fbbf24; color:#fff;" onclick="go('certificates')">
+              🏅 תעודת הסיום הרשמית — WebSec
+            </button>
+            <a class="hdr-btn" style="width:100%; justify-content:center; background:#e11d48; border-color:#fb7185;" href="http://pizzaluigi/" target="_blank" rel="noopener noreferrer">
+              🍕 פתח מעבדת http://pizzaluigi/ ↗
+            </a>
+            <button type="button" class="hdr-btn" style="width:100%; justify-content:center;" onclick="openLocalFolder('courses/websec-campus-il')">
+              📂 פתח תיקיית WebSec במחשב
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      if (view === "certificates" || activeCourse === "certificates") {
+        sb.innerHTML = `
+          <div>
+            ${subjectSwitcherHtml}
+            <div class="sidebar-sec-title">🏅 תעודות והסמכות — אילן בן סהל</div>
+            <button type="button" class="stage-nav-item active" onclick="go('certificates')">
+              <span class="stage-num-box">🏆</span>
+              <div class="stage-nav-text">
+                <div class="stage-nav-title">WebSec — קמפוס IL ומערך הסייבר</div>
+                <div class="stage-nav-sub">24 שעות לימוד • 22 בנובמבר 2026</div>
+              </div>
+            </button>
+            <button type="button" class="stage-nav-item" onclick="openFilesCenter('תעודות והסמכות')">
+              <span class="stage-num-box">📁</span>
+              <div class="stage-nav-text">
+                <div class="stage-nav-title">תיקיית קובצי התעודות (PDF)</div>
+                <div class="stage-nav-sub">ניהול והעלאת תעודות נוספות</div>
+              </div>
+            </button>
+          </div>
+          <div style="border-top:1px solid #1e3a5f; padding-top:12px; margin-top:16px; display:flex; flex-direction:column; gap:6px;">
+            <button type="button" class="hdr-btn" style="width:100%; justify-content:center; background:#d97706; border-color:#fbbf24;" onclick="openLocalFolder('courses/תעודות והסמכות')">
+              📂 פתח תיקיית התעודות ב־Windows
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      // Notes & Tasks sidebar
+      sb.innerHTML = `
+        <div>
+          ${subjectSwitcherHtml}
+          <div class="sidebar-sec-title">אזור אישי ומעקב מטלות</div>
+          <button type="button" class="stage-nav-item active" onclick="go('notes')">
+            <span class="stage-num-box">01</span>
+            <div class="stage-nav-text">
+              <div class="stage-nav-title">משימות והמחברת של אילן</div>
+              <div class="stage-nav-sub">רשימת מטלות וסיכומים אישיים</div>
+            </div>
+          </button>
+          <button type="button" class="stage-nav-item" onclick="go('certificates')">
+            <span class="stage-num-box">02</span>
+            <div class="stage-nav-text">
+              <div class="stage-nav-title">🏅 תעודות והסמכות</div>
+              <div class="stage-nav-sub">תעודות סיום והסמכות מקצועיות</div>
+            </div>
+          </button>
+          <button type="button" class="stage-nav-item" onclick="openFilesCenter('all')">
+            <span class="stage-num-box">03</span>
+            <div class="stage-nav-text">
+              <div class="stage-nav-title">📁 מעבר למרכז הקבצים והמצגות</div>
+              <div class="stage-nav-sub">כל התיקיות, המצגות והמסמכים</div>
+            </div>
+          </button>
+        </div>
+      `;
+    }
+
+    function go(target) {
+      view = target;
+      if (target.startsWith("net-")) {
+        activeCourse = "networks";
+      } else if (target === "notes") {
+        activeCourse = "notes";
+      } else if (target === "files") {
+        activeCourse = "files";
+      } else if (target === "catalog") {
+        activeCourse = "catalog";
+      } else if (target === "certificates") {
+        activeCourse = "certificates";
+      } else {
+        activeCourse = "websec";
+      }
+      renderTopbar();
+      renderSidebar();
+      renderMain();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    window.renderMain = function () {
+      const root = document.getElementById("stageInner");
+      if (!root) return;
+
+      if (view === "catalog") {
+        renderCourseCatalog(root);
+      } else if (view === "certificates") {
+        renderCertificatesView(root);
+      } else if (view === "files") {
+        renderFilesAndFoldersCenter(root);
+      } else if (view === "net-osi-exam") {
+        window.renderOsiQuickExamPrep(root);
+      } else if (view.startsWith("net-ch-")) {
+        const chNum = view.replace("net-ch-", "");
+        window.renderNetworksChapterLesson(root, chNum);
+      } else if (view === "net-hw") {
+        window.renderNetworksHomework(root);
+      } else if (view === "net-home" || view === "net-labs") {
+        window.renderOsiQuickExamPrep(root);
+      } else if (view.startsWith("ch-")) {
+        renderChapterLab(root, view.replace("ch-", ""));
+      } else if (view === "f12") {
+        root.innerHTML = window.renderVisualDevtoolsMap();
+      } else if (view === "quiz") {
+        renderQuiz(root);
+      } else if (view === "cards") {
+        renderCards(root);
+      } else if (view === "glossary") {
+        renderGlossary(root);
+      } else if (view === "notes") {
+        renderNotes(root);
+      }
+    };
+
+    // =========================================================================
+    // VIEW: CERTIFICATES & CERTIFICATIONS ("🏅 תעודות והסמכות")
+    // =========================================================================
+    function renderCertificatesView(root) {
+      const pdfUrl = "/courses/" + encodeURIComponent("תעודות והסמכות") + "/" + encodeURIComponent("CS GOV_CS_WebSec תעודה Campus IL - אילן בן סהל - תעודה - המרכז לחינוך סייבר - קמפוס IL.pdf");
+      const imgUrl = "/courses/" + encodeURIComponent("תעודות והסמכות") + "/" + encodeURIComponent("תעודת-סיום-אילן-בן-סהל-WebSec.jpg");
+      const certFiles = (appFiles || []).filter(f => f.folder === "תעודות והסמכות" || f.course === "certificates");
+
+      root.innerHTML = `
+        <div class="deck-stage-block">
+          <div class="stage-hero-banner" style="border-top: 4px solid #d97706;">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px;">
+              <div>
+                <span class="stage-kicker" style="background:rgba(217,119,6,0.16); color:#b45309; border:1px solid rgba(217,119,6,0.35);">🏆 היכל ההישגים וההסמכות הרשמיות</span>
+                <h1 class="stage-main-title">🏅 תעודות והסמכות — אילן בן סהל</h1>
+                <p class="stage-main-lead">
+                  כאן נשמרות ומוצגות כל תעודות הסיום וההסמכות הרשמיות שלך (בקובצי PDF מקוריים ובתצוגה מיידית), מוכנות להצגה, הורדה והדפסה בכל עת.
+                </p>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;" class="no-print">
+                <a class="v-btn primary" href="${pdfUrl}" target="_blank" rel="noopener noreferrer">
+                  📄 פתח PDF מקורי בטאב חדש ↗
+                </a>
+                <a class="v-btn" href="${pdfUrl}" download="WebSec-Certificate-Elan-Ben-Sahal.pdf">
+                  ⬇️ הורד תעודת PDF
+                </a>
+                <button type="button" class="v-btn" onclick="window.print()">
+                  🖨️ הדפס תעודה
+                </button>
+                <button type="button" class="v-btn" onclick="openLocalFolder('courses/תעודות והסמכות')">
+                  📂 פתח תיקיית תעודות במחשב
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="v-card" style="border-top: 4px solid #0284c7;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+              <div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+                  <span class="v-chip green">✅ הושלם בציון 100%</span>
+                  <span class="v-chip blue">🛡️ מערך הסייבר הלאומי • המרכז לחינוך סייבר • קמפוס IL</span>
+                  <span class="v-chip amber">⏱️ 24 שעות לימוד</span>
+                </div>
+                <h2 style="font-size:1.45rem; margin:0;">WebSec — לזהות חולשות. לבנות הגנות.</h2>
+                <div style="font-size:0.9rem; color:var(--text-secondary); margin-top:4px;">
+                  מוענק ל־<strong>אילן בן סהל</strong> • תאריך זכאות: <strong>22 בנובמבר 2026</strong> • מספר תעודה רשמי: <code dir="ltr">4d5fdc9cfc8c4487a5c240d4ec60649b</code>
+                </div>
+              </div>
+              <button type="button" class="v-btn no-print" onclick="switchCourse('websec')">
+                🛡️ עבור לסיכומי ומעבדות קורס WebSec ⬅
+              </button>
+            </div>
+
+            <div class="takeaway-grid" style="margin-bottom:16px;">
+              <div class="tk-card">
+                <h4>📌 מיומנויות ותרגילי מעבדה שהושלמו בקורס</h4>
+                <p style="margin:0;">
+                  פרוטוקול HTTP ועוגיות • Parameter Tampering ו־IDOR • מתקפות XSS (Stored, Reflected, DOM) וקידוד פלט • מתקפות CSRF (GET/POST, SOP, CORS, CSRF Token, OTP) • Session Hijacking (Brute Force, Sniffing, Fixation, HttpOnly, HTTPS) • ו־SQL Injection (אתגר הכספת).
+                </p>
+              </div>
+              <div class="tk-card">
+                <h4>✍️ גופים מסמיכים וחותמים</h4>
+                <p style="margin:0;">
+                  <strong>שגיא בר</strong> (מנכ"ל, המרכז לחינוך סייבר) • <strong>אורית טטרסקי</strong> (ר' מרכז הכשרה, מודעות והון אנושי, מערך הסייבר הלאומי — משרד ראש הממשלה) • <strong>קמפוס IL</strong> (המועצה להשכלה גבוהה ומערך הדיגיטל הלאומי) • <strong>קרן רשי</strong>.
+                </p>
+              </div>
+            </div>
+
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap:16px; align-items:start;">
+              <div style="background:var(--subtle); border:1px solid var(--border); border-radius:8px; padding:12px; text-align:center;">
+                <div style="font-weight:800; font-size:0.88rem; margin-bottom:8px; color:var(--text-secondary);">🖼️ תצוגת התעודה המלאה</div>
+                <a href="${pdfUrl}" target="_blank" rel="noopener noreferrer" title="לחץ לפתיחת קובץ ה־PDF המלא">
+                  <img src="${imgUrl}" alt="תעודת סיום WebSec — אילן בן סהל" style="width:100%; height:auto; border-radius:6px; border:1px solid var(--border); box-shadow:var(--shadow-sm);" />
+                </a>
+              </div>
+
+              <div class="no-print" style="background:var(--subtle); border:1px solid var(--border); border-radius:8px; padding:12px;">
+                <div style="font-weight:800; font-size:0.88rem; margin-bottom:8px; color:var(--text-secondary);">📄 תצוגת קובץ ה־PDF המקורי (מתוך תיקיית הלימודים)</div>
+                <iframe src="${pdfUrl}#toolbar=1&navpanes=0" title="תעודת PDF מקורית — אילן בן סהל" style="width:100%; height:440px; border:1px solid var(--border); border-radius:6px; background:#fff;"></iframe>
+              </div>
+            </div>
+          </div>
+
+          <div class="v-card no-print">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+              <h3 style="margin:0;">📂 כל קובצי התעודות בתיקייה (<code>courses/תעודות והסמכות</code>)</h3>
+              <button type="button" class="v-btn" onclick="openFilesCenter('תעודות והסמכות')">
+                ➕ העלה / נהל קובצי תעודות נוספים
+              </button>
+            </div>
+            ${certFiles.map(f => `
+              <div class="file-row-card">
+                <div>
+                  <div style="font-weight:800; font-size:0.95rem;">🏅 ${escapeHtml(f.title)}</div>
+                  <div style="font-size:0.8rem; color:var(--muted); font-family:'Fira Code',monospace;" dir="ltr">${escapeHtml(f.name)} (${escapeHtml(f.size_kb)} KB)</div>
+                </div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <a class="v-btn primary" href="${escapeHtml(f.path)}" target="_blank" rel="noopener noreferrer">פתח קובץ ↗</a>
+                  <a class="v-btn" href="${escapeHtml(f.path)}" download="${escapeHtml(f.name)}">⬇️ הורד</a>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // VIEW: SCALABLE SUBJECTS & COURSES CATALOG ("🎓 כל המקצועות")
+    // =========================================================================
+    function renderCourseCatalog(root) {
+      const subjects = getAllSubjectsList();
+      root.innerHTML = `
+        <div class="deck-stage-block">
+          <div class="stage-hero-banner">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
+              <div>
+                <span class="stage-kicker">ארגון רב־מקצועי מסודר • הנדסאי תוכנה</span>
+                <h1 class="stage-main-title">🎓 קטלוג המקצועות והקורסים של אילן</h1>
+                <p class="stage-main-lead">
+                  כאן מרוכזים כל מקצועות הלימוד שלך בצורה מסודרת. לכל מקצוע יש סביבת שיעורים ותרגול משלו + תיקיית מצגות וקבצים ייעודית במחשב, ותוכל להוסיף מקצועות חדשים בכל סמסטר בלחיצה אחת.
+                </p>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="hdr-btn" style="background:#0d9488; border-color:#2dd4bf;" onclick="showNewFolderModal=true; openFilesCenter('all');">
+                  ➕ הוסף מקצוע / קורס חדש
+                </button>
+                <button type="button" class="hdr-btn" style="background:#0284c7; border-color:#38bdf8;" onclick="openFilesCenter('all')">
+                  📁 לכל הקבצים, המצגות והתיקיות (${appFiles.length})
+                </button>
+                <button type="button" class="hdr-btn" onclick="openLocalFolder('courses')">
+                  📂 פתח תיקיית הקורסים במחשב
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="folder-card-grid">
+            ${subjects.map((s, idx) => {
+              const folderFiles = appFiles.filter(f => f.folder === s.folder || f.course === s.id);
+              const topColors = ["#0284c7", "#0d9488", "#d97706", "#7c3aed"];
+              const cColor = topColors[idx % topColors.length];
+              return `
+                <div class="folder-card" style="border-top-color:${cColor};">
+                  <div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+                      <span class="v-chip blue">${escapeHtml(s.lecturer)}</span>
+                      <span class="done-pill">${folderFiles.length} קבצים ומצגות</span>
+                    </div>
+                    <h3 style="font-size:1.22rem; margin-bottom:6px; color:var(--text);">${escapeHtml(s.icon + " " + s.title)}</h3>
+                    <p style="font-size:0.9rem; color:var(--text-secondary); margin:0 0 12px; line-height:1.6;">${escapeHtml(s.desc)}</p>
+                  </div>
+
+                  <div style="display:flex; flex-wrap:wrap; gap:8px; padding-top:12px; border-top:1px solid var(--border);">
+                    <button type="button" class="v-btn primary" onclick="switchCourse('${escapeHtml(s.id)}')">
+                      🎓 כניסה למקצוע
+                    </button>
+                    <button type="button" class="v-btn" onclick="openFilesCenter('${escapeHtml(s.folder)}')">
+                      📁 מצגות וקבצים (${folderFiles.length})
+                    </button>
+                    <button type="button" class="v-btn" onclick="openLocalFolder('courses/${escapeHtml(s.folder)}')">
+                      📂 פתח תיקייה במחשב
+                    </button>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // VIEW: FILES, PRESENTATIONS & FOLDERS HUB ("📁 קבצים, מצגות ותיקיות")
+    // =========================================================================
+    function renderFilesAndFoldersCenter(root) {
+      const allFiles = appFiles.length ? appFiles : appPdfs;
+      const filteredFiles = allFiles.filter(f => {
+        if (filesFolderFilter !== "all") {
+          const matchFolder = f.folder === filesFolderFilter || f.course === filesFolderFilter;
+          if (!matchFolder) return false;
+        }
+        if (filesKindFilter !== "all") {
+          if (filesKindFilter === "presentation" && f.kind !== "presentation" && f.ext !== "PDF" && f.ext !== "PPTX") return false;
+          if (filesKindFilter === "worksheet" && f.kind !== "worksheet") return false;
+          if (filesKindFilter === "summary" && f.kind !== "summary" && f.ext !== "MD") return false;
+        }
+        if (filesSearchQuery.trim()) {
+          const q = filesSearchQuery.trim().toLowerCase();
+          const hay = (f.title + " " + f.name + " " + f.folder).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const activeFolderObj = appFolders.find(fo => fo.folder === filesFolderFilter || fo.course === filesFolderFilter);
+      const currentExplorePath = activeFolderObj ? activeFolderObj.rel_path : "courses";
+      const defaultUploadFolder = activeFolderObj ? activeFolderObj.folder : "רשתות תקשורת";
+
+      root.innerHTML = `
+        <div class="deck-stage-block">
+          <!-- HERO BANNER -->
+          <div class="stage-hero-banner">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
+              <div>
+                <span class="stage-kicker">מאגר מצגות, סיכומים, דפי עבודה ותיקיות קורסים</span>
+                <h1 class="stage-main-title">📁 מרכז הקבצים, המצגות והתיקיות</h1>
+                <p class="stage-main-lead">
+                  גישה ישירה לכל המצגות שהעלית, דפי העבודה, סיכומי השיעורים והתיקיות במחשב שלך — כולל צפייה מובנית במצגות PDF ובסיכומים, העלאת מצגות חדשות ופתיחת התיקייה בסייר Windows.
+                </p>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="hdr-btn" style="background:#0284c7; border-color:#38bdf8;" onclick="openLocalFolder('${escapeHtml(currentExplorePath)}')">
+                  📂 פתח תיקייה בסייר Windows
+                </button>
+                <button type="button" class="hdr-btn" style="background:#0d9488; border-color:#2dd4bf;" onclick="showNewFolderModal=!showNewFolderModal; renderMain();">
+                  ➕ תיקיית מקצוע חדשה
+                </button>
+              </div>
+            </div>
+
+            <div class="hero-metrics-grid">
+              <div>
+                <div style="font-size:1.35rem; font-weight:800; color:#38bdf8;">${appFolders.length} תיקיות קורסים</div>
+                <div style="font-size:0.8rem; color:#cbd5e1;">מסודרות תחת תיקיית courses במחשב</div>
+              </div>
+              <div>
+                <div style="font-size:1.35rem; font-weight:800; color:#2dd4bf;">${allFiles.filter(f => f.ext === 'PDF' || f.ext === 'PPTX').length} מצגות ומסמכי PDF</div>
+                <div style="font-size:0.8rem; color:#cbd5e1;">צפייה מובנית באתר או בחלון מלא</div>
+              </div>
+              <div>
+                <div style="font-size:1.35rem; font-weight:800; color:#fbbf24;">${appNotes.length} סיכומי שיעור ופתרונות</div>
+                <div style="font-size:0.8rem; color:#cbd5e1;">סיכומי Markdown מלאים לקריאה מהירה</div>
+              </div>
+              <div>
+                <div style="font-size:1.15rem; font-weight:800; color:#f472b6;" dir="ltr">HANDESAI/Limudim/courses</div>
+                <div style="font-size:0.8rem; color:#cbd5e1;">מחובר ישירות לתיקיות המחשב שלך</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- OPTIONAL NEW SUBJECT / FOLDER CREATION BOX -->
+          ${showNewFolderModal ? `
+            <div class="info-card" style="border-top:4px solid #0d9488; margin-bottom:20px;">
+              <div class="info-card-head">
+                <h3 style="font-size:1.08rem; color:var(--navy-900);">➕ יצירת תיקיית מקצוע / קורס חדש</h3>
+                <button type="button" class="v-btn" onclick="showNewFolderModal=false; renderMain();">✕ סגור</button>
+              </div>
+              <form id="createFolderForm" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px; align-items:end;">
+                <div>
+                  <label for="newFolderName" style="font-size:0.82rem; font-weight:700; display:block; margin-bottom:4px;">שם התיקייה במחשב (למשל: שפת C או מסדי נתונים):</label>
+                  <input id="newFolderName" class="input-ui" placeholder="למשל: מסדי נתונים SQL" required />
+                </div>
+                <div>
+                  <label for="newCourseTitle" style="font-size:0.82rem; font-weight:700; display:block; margin-bottom:4px;">שם המקצוע לתצוגה בתפריט:</label>
+                  <input id="newCourseTitle" class="input-ui" placeholder="למשל: מסדי נתונים ו־SQL (מה״ט)" />
+                </div>
+                <div>
+                  <label for="newCoursePlatform" style="font-size:0.82rem; font-weight:700; display:block; margin-bottom:4px;">מרצה / מסגרת לימודים:</label>
+                  <input id="newCoursePlatform" class="input-ui" placeholder="למשל: הנדסאי תוכנה • מה״ט" value="הנדסאי תוכנה • מה״ט" />
+                </div>
+                <div>
+                  <button type="submit" class="v-btn primary" style="width:100%; justify-content:center;">📂 צור תיקייה והוסף למקצועות</button>
+                </div>
+              </form>
+            </div>
+          ` : ""}
+
+          <!-- 1. FOLDERS GRID ("תיקיות הקורסים במחשב") -->
+          <div class="info-card" style="margin-bottom:20px;">
+            <div class="info-card-head">
+              <div>
+                <h3 style="font-size:1.08rem; color:var(--navy-900);">📂 תיקיות המקצועות במחשב (לחץ לסינון או לפתיחת התיקייה ב־Windows)</h3>
+                <p style="margin:2px 0 0; font-size:0.84rem; color:var(--muted);">כל תיקייה כאן היא תיקייה אמיתית בנתיב <code dir="ltr">${escapeHtml(appBaseDir)}\\courses</code></p>
+              </div>
+              <button type="button" class="v-btn" onclick="filesFolderFilter='all'; renderSidebar(); renderMain();">
+                הצג את כל התיקיות (${allFiles.length})
+              </button>
+            </div>
+
+            <div class="folder-card-grid" style="margin-bottom:0;">
+              ${appFolders.map(fo => {
+                const isSelected = filesFolderFilter === fo.folder || filesFolderFilter === fo.course;
+                return `
+                  <div class="folder-card ${isSelected ? 'active-folder' : ''}">
+                    <div>
+                      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+                        <span class="v-chip ${isSelected ? 'green' : 'blue'}">📂 תיקייה: ${escapeHtml(fo.folder)}</span>
+                        <span class="done-pill">${fo.files_count} קבצים</span>
+                      </div>
+                      <h4 style="font-size:1.06rem; margin-bottom:4px; color:var(--text);">${escapeHtml(fo.title)}</h4>
+                      <p style="font-size:0.84rem; color:var(--text-secondary); margin:0;">${escapeHtml(fo.subtitle)}</p>
+                    </div>
+                    <div style="display:flex; flex-wrap:wrap; gap:6px; padding-top:10px; border-top:1px solid var(--border);">
+                      <button type="button" class="v-btn ${isSelected ? 'primary' : ''}" style="font-size:0.8rem; padding:6px 11px;" onclick="filesFolderFilter='${escapeHtml(fo.folder)}'; renderSidebar(); renderMain();">
+                        🔍 ${isSelected ? 'מוצג כעת' : 'הצג קבצים בתיקייה'}
+                      </button>
+                      <button type="button" class="v-btn" style="font-size:0.8rem; padding:6px 11px;" onclick="openLocalFolder('${escapeHtml(fo.rel_path)}')">
+                        📂 פתח תיקייה במחשב
+                      </button>
+                      ${(fo.course === 'networks' || fo.course === 'websec') ? `
+                        <button type="button" class="v-btn" style="font-size:0.8rem; padding:6px 11px;" onclick="switchCourse('${escapeHtml(fo.course)}')">
+                          🎓 לשיעורי הקורס
+                        </button>
+                      ` : ""}
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+
+          <!-- 2. UPLOAD NEW PRESENTATION / FILE CARD -->
+          <div class="info-card" style="border-top:4px solid #0284c7; margin-bottom:20px;">
+            <div class="info-card-head">
+              <div>
+                <h3 style="font-size:1.08rem; color:var(--navy-900);">⬆️ העלאת מצגת חדשה, דף עבודה או מסמך לתיקיית הקורס</h3>
+                <p style="margin:2px 0 0; font-size:0.84rem; color:var(--muted);">הקובץ נשמר ישירות בתוך תיקיית המקצוע במחשב שלך ומופיע מיד ברשימת המצגות והקבצים</p>
+              </div>
+              <span id="uploadStatusBadge" class="auth-badge" style="margin:0;">PDF • PPTX • DOCX • MD</span>
+            </div>
+
+            <form id="fileUploadForm" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px; align-items:end;">
+              <div>
+                <label for="upFileInput" style="font-size:0.82rem; font-weight:700; display:block; margin-bottom:4px;">1. בחר קובץ / מצגת מהמחשב:</label>
+                <input id="upFileInput" type="file" class="input-ui" style="padding:7px;" required />
+              </div>
+              <div>
+                <label for="upFolderSelect" style="font-size:0.82rem; font-weight:700; display:block; margin-bottom:4px;">2. שמור בתיקיית מקצוע:</label>
+                <select id="upFolderSelect" class="input-ui">
+                  ${appFolders.map(fo => `<option value="${escapeHtml(fo.folder)}" ${fo.folder === defaultUploadFolder ? 'selected' : ''}>📂 ${escapeHtml(fo.title)} (${escapeHtml(fo.folder)})</option>`).join("")}
+                </select>
+              </div>
+              <div>
+                <label for="upFileTitle" style="font-size:0.82rem; font-weight:700; display:block; margin-bottom:4px;">3. כותרת / תיאור למצגת (אופציונלי):</label>
+                <input id="upFileTitle" type="text" class="input-ui" placeholder="למשל: מצגת שיעור 6 — כתובות IPv4" />
+              </div>
+              <div>
+                <button type="submit" class="v-btn primary" style="width:100%; justify-content:center; padding:10px 14px;">
+                  📤 העלה ושמור בתיקייה
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- 3. INLINE PRESENTATION / SUMMARY VIEWER (WHEN A FILE IS SELECTED FOR PREVIEW) -->
+          ${previewFileItem ? `
+            <div class="info-card" id="inlinePreviewBox" style="border:2px solid var(--primary); margin-bottom:20px;">
+              <div class="info-card-head">
+                <div>
+                  <span class="v-chip blue">${previewFileItem.type === 'pdf' ? '📊 תצוגת מצגת / PDF מובנית באתר' : '📖 תצוגת סיכום / פתרון מובנית באתר'}</span>
+                  <h3 style="font-size:1.12rem; margin-top:4px; color:var(--navy-900);">${escapeHtml(previewFileItem.title)}</h3>
+                </div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  ${previewFileItem.path ? `<a class="v-btn primary" href="${escapeHtml(previewFileItem.path)}" target="_blank" rel="noopener noreferrer">↗ פתח במסך מלא בחלון חדש</a>` : ""}
+                  ${previewFileItem.rel_path ? `<button type="button" class="v-btn" onclick="openLocalFolder('${escapeHtml(previewFileItem.rel_path)}')">📂 הצג קובץ בסייר Windows</button>` : ""}
+                  <button type="button" class="v-btn" onclick="previewFileItem=null; renderMain();">✕ סגור תצוגה</button>
+                </div>
+              </div>
+              ${previewFileItem.type === 'pdf' ? `
+                <div style="border:1px solid var(--border); border-radius:8px; overflow:hidden; background:#0f172a;">
+                  <iframe src="${escapeHtml(previewFileItem.path)}" title="${escapeHtml(previewFileItem.title)}" style="width:100%; height:700px; border:none; display:block;"></iframe>
+                </div>
+              ` : `
+                <div style="background:var(--subtle); border:1px solid var(--border); border-radius:8px; padding:18px 22px; max-height:620px; overflow-y:auto; white-space:pre-wrap; font-size:0.95rem; line-height:1.75;">${escapeHtml(previewFileItem.content || "")}</div>
+              `}
+            </div>
+          ` : ""}
+
+          <!-- 4. FILES & PRESENTATIONS LIST WITH FILTERS AND SEARCH -->
+          <div class="info-card">
+            <div class="info-card-head">
+              <div>
+                <h3 style="font-size:1.08rem; color:var(--navy-900);">
+                  📄 רשימת המצגות, דפי העבודה והסיכומים (${filteredFiles.length} קבצים מוצגים)
+                </h3>
+                <p style="margin:2px 0 0; font-size:0.84rem; color:var(--muted);">
+                  לחץ על "👁️ צפה באתר" כדי לפתוח מצגת או סיכום מיד במסך זה, או על "📂 הצג בתיקייה" כדי לפתוח את מיקום הקובץ במחשב
+                </p>
+              </div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                ${[
+                  ["all", "כל הסוגים"],
+                  ["presentation", "📊 מצגות ופרקים (PDF)"],
+                  ["worksheet", "📝 דפי עבודה ופתרונות"],
+                  ["summary", "📖 סיכומי שיעור (MD)"]
+                ].map(([k, lbl]) => `
+                  <button type="button" class="v-btn ${filesKindFilter === k ? 'primary' : ''}" style="font-size:0.8rem; padding:6px 11px;" onclick="filesKindFilter='${k}'; renderMain();">
+                    ${lbl}
+                  </button>
+                `).join("")}
+              </div>
+            </div>
+
+            <div style="margin-bottom:14px;">
+              <input
+                id="filesSearchInput"
+                type="text"
+                class="input-ui"
+                aria-label="חיפוש מצגת או קובץ"
+                placeholder="🔍 חפש מצגת, פרק, מודל OSI, טופולוגיות, דף עבודה, XSS, CSRF..."
+                value="${escapeHtml(filesSearchQuery)}"
+              />
+            </div>
+
+            ${filteredFiles.length === 0 ? `
+              <div style="text-align:center; padding:32px; color:var(--muted); background:var(--subtle); border-radius:8px; border:1px dashed var(--border);">
+                לא נמצאו קבצים התואמים לסינון הנוכחי. ניתן להעלות מצגת או קובץ חדש בטופס למעלה או ללחוץ על "הצג את כל התיקיות".
+              </div>
+            ` : filteredFiles.map((f, idx) => {
+              const isPdf = f.ext === "PDF";
+              const isMd = f.ext === "MD";
+              const badgeColor = isPdf ? "blue" : (isMd ? "green" : "amber");
+              const icon = isPdf ? "📊" : (isMd ? "📖" : "📄");
+              return `
+                <div class="file-row-card">
+                  <div style="flex:1; min-width:260px;">
+                    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
+                      <span class="v-chip ${badgeColor}">${icon} ${escapeHtml(f.ext)}</span>
+                      <span class="v-chip purple">📂 ${escapeHtml(f.folder)}</span>
+                      <span style="font-size:0.78rem; color:var(--muted);">${f.size_kb} KB • עודכן: ${escapeHtml(f.modified || "")}</span>
+                    </div>
+                    <div style="font-weight:800; font-size:1rem; color:var(--text);">${escapeHtml(f.title)}</div>
+                    <div style="font-size:0.8rem; color:var(--muted); font-family:'Fira Code',monospace; margin-top:2px;">${escapeHtml(f.name)}</div>
+                  </div>
+
+                  <div style="display:flex; gap:7px; flex-wrap:wrap; align-items:center;">
+                    ${isPdf ? `
+                      <button type="button" class="v-btn primary" style="font-size:0.82rem; padding:7px 12px;" onclick="previewPdfInline(${idx})">
+                        👁️ צפה במצגת באתר
+                      </button>
+                      <a class="v-btn" style="font-size:0.82rem; padding:7px 12px;" href="${escapeHtml(f.path)}" target="_blank" rel="noopener noreferrer">
+                        ↗ פתח PDF בחלון חדש
+                      </a>
+                    ` : isMd ? `
+                      <button type="button" class="v-btn primary" style="font-size:0.82rem; padding:7px 12px;" onclick="previewMdInline('${escapeHtml(f.rel_path)}')">
+                        📖 קרא סיכום באתר
+                      </button>
+                    ` : `
+                      <a class="v-btn primary" style="font-size:0.82rem; padding:7px 12px;" href="${escapeHtml(f.path)}" target="_blank" rel="noopener noreferrer">
+                        ⬇️ פתח / הורד קובץ
+                      </a>
+                    `}
+                    <button type="button" class="v-btn" style="font-size:0.82rem; padding:7px 12px;" onclick="openLocalFolder('${escapeHtml(f.rel_path)}')">
+                      📂 הצג בתיקייה במחשב
+                    </button>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+
+      // Bind search input
+      const sInp = document.getElementById("filesSearchInput");
+      if (sInp) {
+        sInp.addEventListener("input", e => {
+          filesSearchQuery = e.target.value;
+          renderFilesAndFoldersCenter(root);
+          const again = document.getElementById("filesSearchInput");
+          if (again) {
+            again.focus();
+            again.setSelectionRange(again.value.length, again.value.length);
+          }
+        });
+      }
+
+      // Bind new folder creation form
+      const folderForm = document.getElementById("createFolderForm");
+      if (folderForm) {
+        folderForm.addEventListener("submit", async e => {
+          e.preventDefault();
+          const folderName = document.getElementById("newFolderName").value.trim();
+          const courseTitle = document.getElementById("newCourseTitle").value.trim() || folderName;
+          const platform = document.getElementById("newCoursePlatform").value.trim();
+          if (!folderName) return;
+          const r = await fetch("/api/folders/create", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ folderName, courseTitle, platform })
+          });
+          const d = await r.json();
+          if (d.ok) {
+            applyServerDataPayload(d);
+            showNewFolderModal = false;
+            filesFolderFilter = folderName;
+            renderTopbar();
+            renderSidebar();
+            renderMain();
+          }
+        });
+      }
+
+      // Bind file upload form
+      const upForm = document.getElementById("fileUploadForm");
+      if (upForm) {
+        upForm.addEventListener("submit", async e => {
+          e.preventDefault();
+          const fileInput = document.getElementById("upFileInput");
+          const folderSelect = document.getElementById("upFolderSelect");
+          const titleInput = document.getElementById("upFileTitle");
+          const badge = document.getElementById("uploadStatusBadge");
+          if (!fileInput.files || !fileInput.files[0]) return;
+          const fileObj = fileInput.files[0];
+          if (badge) badge.textContent = "מעלה ושומר קובץ...";
+
+          const reader = new FileReader();
+          reader.onload = async () => {
+            const r = await fetch("/api/files/upload", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                folder: folderSelect.value,
+                filename: fileObj.name,
+                title: titleInput.value.trim(),
+                contentBase64: reader.result
+              })
+            });
+            const d = await r.json();
+            if (d.ok) {
+              applyServerDataPayload(d);
+              filesFolderFilter = folderSelect.value;
+              renderTopbar();
+              renderSidebar();
+              renderMain();
+            } else if (badge) {
+              badge.textContent = "שגיאה: " + (d.error || "");
+            }
+          };
+          reader.readAsDataURL(fileObj);
+        });
+      }
+    }
+
+    window.previewPdfInline = function (filteredIdx) {
+      const allFiles = appFiles.length ? appFiles : appPdfs;
+      const filteredFiles = allFiles.filter(f => {
+        if (filesFolderFilter !== "all" && f.folder !== filesFolderFilter && f.course !== filesFolderFilter) return false;
+        if (filesKindFilter !== "all") {
+          if (filesKindFilter === "presentation" && f.kind !== "presentation" && f.ext !== "PDF" && f.ext !== "PPTX") return false;
+          if (filesKindFilter === "worksheet" && f.kind !== "worksheet") return false;
+          if (filesKindFilter === "summary" && f.kind !== "summary" && f.ext !== "MD") return false;
+        }
+        if (filesSearchQuery.trim()) {
+          const q = filesSearchQuery.trim().toLowerCase();
+          if (!(f.title + " " + f.name + " " + f.folder).toLowerCase().includes(q)) return false;
+        }
+        return true;
+      });
+      const f = filteredFiles[filteredIdx];
+      if (!f) return;
+      previewFileItem = {
+        type: "pdf",
+        title: f.title,
+        path: f.path,
+        rel_path: f.rel_path
+      };
+      renderMain();
+      const box = document.getElementById("inlinePreviewBox");
+      if (box) box.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+
+    window.previewMdInline = function (relPath) {
+      const note = appNotes.find(n => n.path === relPath);
+      const fileObj = appFiles.find(f => f.rel_path === relPath);
+      previewFileItem = {
+        type: "md",
+        title: (fileObj && fileObj.title) || (note && note.title) || relPath,
+        content: (note && note.content) || "טוען תוכן סיכום...",
+        rel_path: relPath
+      };
+      renderMain();
+      const box = document.getElementById("inlinePreviewBox");
+      if (box) box.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+
+    // WEBSEC CHAPTER LESSON VIEW (GMAR EXECUTIVE DECK STYLE)
+    function renderChapterLab(root, num) {
+      const chs = window.WEBSEC_CONTENT.chapters;
+      const ch = chs.find(c => String(c.num) === String(num)) || chs[0];
+      const st = chStatus(ch.num);
+      const pdfs = appPdfs.filter(p => p.name.startsWith(`chapter-${ch.num}.`));
+      const topColors = ["#0284c7", "#0d9488", "#d97706", "#e11d48"];
+
+      let interactiveVisualHtml = "";
+      if (num === "1") interactiveVisualHtml = window.renderCh1Visual();
+      else if (num === "2") interactiveVisualHtml = window.renderCh2Visual();
+      else if (num === "3") interactiveVisualHtml = window.renderCh3Visual();
+      else if (num === "4") interactiveVisualHtml = (window.renderCh4Visual ? window.renderCh4Visual() : "") + renderCh4VisualCard();
+      else if (num === "5") interactiveVisualHtml = renderCh5VisualCard();
+
+      const visualSummaryCards = (ch.sections || []).map((sec, sIdx) => {
+        const cColor = topColors[sIdx % topColors.length];
+        if (sec.exercises) {
+          return `
+            <div class="info-card" style="margin-bottom:18px; border-top:4px solid ${cColor};">
+              <div class="info-card-head">
+                <h3 style="font-size:1.08rem; color:var(--navy-900);">🍕 ${escapeHtml(sec.title || "הפריצות והתרגילים שביצעת בפרק זה")}</h3>
+                <span class="auth-badge" style="margin:0;">תרגול מעשי ב־Pizza Luigi</span>
+              </div>
+              <div class="pipeline-grid" style="margin-bottom:0;">
+                ${sec.exercises.map((ex, eIdx) => `
+                  <div class="pipeline-node" style="border-top-color:${topColors[eIdx % topColors.length]};">
+                    <span class="pipeline-step-num">תרגיל 0${eIdx + 1}</span>
+                    <div class="pipeline-title">${escapeHtml(ex.name)}</div>
+                    <p class="pipeline-desc" style="margin-bottom:6px;"><strong>איפה:</strong> ${escapeHtml(ex.where)}</p>
+                    <p class="pipeline-desc" style="margin-bottom:8px;"><strong>פתרון:</strong> ${escapeHtml(ex.howSolved)}</p>
+                    <div style="font-size:0.8rem; color:var(--green); font-weight:700;">🛡️ הגנה: ${escapeHtml(ex.defense)}</div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          `;
+        }
+        return `
+          <div class="info-card" style="margin-bottom:18px; border-top:4px solid ${cColor};">
+            <div class="info-card-head">
+              <h3 style="font-size:1.08rem; color:var(--navy-900);">📌 ${escapeHtml(sec.title)}</h3>
+              <span class="auth-badge" style="margin:0;">חלק 0${sIdx + 1}</span>
+            </div>
+            <div class="info-grid-2" style="margin-bottom:0;">
+              ${(sec.points || []).map(pt => `
+                <div class="diamond-point-box">
+                  <span style="color:${cColor}; font-weight:900; margin-top:2px;">◆</span>
+                  <span style="font-size:0.92rem; line-height:1.68;">${escapeHtml(pt)}</span>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const nInt = parseInt(num, 10);
+      root.innerHTML = `
+        <div class="deck-stage-block">
+          <div class="stage-hero-banner">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:12px;">
+              <div>
+                <span class="stage-kicker">קורס WebSec (קמפוס IL) • שלב 0${escapeHtml(ch.num)} מתוך 06</span>
+                <h1 class="stage-main-title">${escapeHtml(ch.title)}</h1>
+                <p class="stage-main-lead">כלל הזהב: ${escapeHtml(ch.goldenRule)}</p>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                ${pdfs.map(p => `<a class="hdr-btn" href="${escapeHtml(p.path)}" target="_blank" rel="noopener noreferrer">📄 ${escapeHtml(p.title)} ↗</a>`).join("")}
+                <button type="button" class="hdr-btn" onclick="openFilesCenter('websec-campus-il')">📁 כל קבצי WebSec</button>
+                <select class="hdr-btn" aria-label="סטטוס פרק" style="background:#0a1f35; color:#fff;" onchange="setChapterStatus('${ch.num}', this.value)">
+                  <option value="todo" ${st === "todo" ? "selected" : ""}>סטטוס: בהמשך</option>
+                  <option value="in_progress" ${st === "in_progress" ? "selected" : ""}>סטטוס: בלימוד כעת</option>
+                  <option value="done" ${st === "done" ? "selected" : ""}>סטטוס: הושלם ✓</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          ${visualSummaryCards}
+          ${interactiveVisualHtml}
+
+          <div class="stage-footer-nav">
+            ${nInt > 1 ? `<button type="button" class="stage-step-btn" onclick="go('ch-${nInt - 1}')">➡ לפרק 0${nInt - 1}</button>` : `<span></span>`}
+            <button type="button" class="stage-step-btn" onclick="go('quiz')">🎯 לתרגול בחידון</button>
+            ${nInt < 6 ? `<button type="button" class="stage-step-btn primary" onclick="go('ch-${nInt + 1}')">לפרק 0${nInt + 1} ⬅</button>` : `<span></span>`}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCh4VisualCard() {
+      return `
+        <div class="v-card">
+          <span class="v-chip purple">השוואה ממוקדת</span>
+          <h3 style="margin:6px 0 14px;">מה ההבדל בין XSS (פרק 3) לבין CSRF (פרק 4)?</h3>
+          <div class="split-playground">
+            <div class="tk-card" style="border:2px solid var(--red);">
+              <h4>XSS (הזרקת קוד)</h4>
+              <p>התוקף מריץ <strong>קוד JavaScript בתוך האתר</strong> וקורא מידע מהמסך של הקורבן.</p>
+              <div class="done-pill" style="display:inline-block;">הגנה: קידוד פלט (HTML Escaping)</div>
+            </div>
+            <div class="tk-card" style="border:2px solid var(--amber);">
+              <h4>CSRF (זיוף בקשה)</h4>
+              <p>אתר חיצוני שולח בקשה שקטה בשמך והדפדפן <strong>מצרף אוטומטית את העוגייה שלך</strong>!</p>
+              <div class="done-pill" style="display:inline-block;">הגנה: אסימון סודי (CSRF Token)</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCh5VisualCard() {
+      return `
+        <div class="v-card">
+          <span class="v-chip green">שלושת המנעולים על עוגיית הסשן</span>
+          <h3 style="margin:6px 0 14px;">איך מונעים גניבת סשן (Session Hijacking)?</h3>
+          <div class="takeaway-grid">
+            <div class="tk-card"><h4>HttpOnly</h4><p>חוסם מ־JavaScript לגשת לעוגייה (<code>document.cookie</code>) — מגן על הסשן גם אם יש XSS!</p></div>
+            <div class="tk-card"><h4>Secure + HTTPS</h4><p>העוגייה נשלחת אך ורק בתקשורת מוצפנת כדי שאי אפשר יהיה להאזין לה ברשת Wi-Fi.</p></div>
+            <div class="tk-card"><h4>מזהה ארוך ואקראי</h4><p>מונע מתוקף לנחש את מזהה הסשן של משתמשים אחרים (לא מספר רץ כמו 1, 2, 3).</p></div>
+          </div>
+        </div>
+      `;
+    }
+
+    async function setChapterStatus(num, status) {
+      const r = await fetch("/api/chapters/status", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ num, status })
+      });
+      const d = await r.json();
+      if (d.ok) { appHomework = d.homework; renderSidebar(); }
+    }
+
+    function renderCards(root) {
+      const cards = window.WEBSEC_CONTENT.flashcards;
+      const c = cards[fcIdx];
+      root.innerHTML = `
+        <div class="v-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+            <span class="v-chip blue">כרטיסיית שינון ${fcIdx + 1} מתוך ${cards.length}</span>
+            <span style="font-size:0.86rem; color:var(--muted);">הקלק על הכרטיסייה כדי להפוך</span>
+          </div>
+          <button type="button" class="fc-box ${fcFlip ? "flipped" : ""}" onclick="fcFlip=!fcFlip; renderMain();">
+            <span class="v-chip ${fcFlip ? "green" : "purple"}" style="align-self:flex-start;">${fcFlip ? "תשובה" : escapeHtml(c.category)}</span>
+            <div style="font-size:1.22rem; font-weight:700; margin:20px 0;">${escapeHtml(fcFlip ? c.back : c.front)}</div>
+            <div style="text-align:center; font-size:0.84rem; color:var(--muted);">לחץ להיפוך</div>
+          </button>
+          <div style="display:flex; justify-content:space-between; margin-top:16px;">
+            <button type="button" class="v-btn" onclick="fcIdx=(fcIdx-1+${cards.length})%${cards.length}; fcFlip=false; renderMain();">➡️ הקודמת</button>
+            <button type="button" class="v-btn primary" onclick="fcFlip=!fcFlip; renderMain();">הפוך כרטיסייה</button>
+            <button type="button" class="v-btn" onclick="fcIdx=(fcIdx+1)%${cards.length}; fcFlip=false; renderMain();">הבאה ⬅️</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderQuiz(root) {
+      const qs = window.WEBSEC_CONTENT.quiz;
+      if (qIdx >= qs.length) {
+        root.innerHTML = `
+          <div class="v-card" style="text-align:center; padding:44px 24px;">
+            <h2 style="margin:10px 0;">סיימת את החידון! ציון: ${qScore} מתוך ${qs.length}</h2>
+            <button type="button" class="v-btn primary" style="margin-top:14px;" onclick="qIdx=0; qScore=0; qDone=false; renderMain();">התחל מחדש</button>
+          </div>
+        `;
+        return;
+      }
+      const q = qs[qIdx];
+      root.innerHTML = `
+        <div class="v-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+            <span class="v-chip amber">שאלה ${qIdx + 1} מתוך ${qs.length}</span>
+            <span class="done-pill">ניקוד: ${qScore}</span>
+          </div>
+          <h3 style="margin-bottom:18px; font-size:1.15rem;">${escapeHtml(q.question)}</h3>
+          ${q.options.map((opt, idx) => {
+            let cls = "q-opt";
+            if (qDone) {
+              if (idx === q.correct) cls += " correct";
+              else if (idx === qPick) cls += " wrong";
+            }
+            return `<button type="button" class="${cls}" onclick="pickQ(${idx})">${escapeHtml(opt)}</button>`;
+          }).join("")}
+          ${qDone ? `
+            <div class="quiz-explain-box">
+              <strong>הסבר:</strong> ${escapeHtml(q.explanation)}
+            </div>
+            <div style="margin-top:14px; text-align:left;">
+              <button type="button" class="v-btn primary" onclick="qIdx++; qDone=false; qPick=-1; renderMain();">השאלה הבאה ⬅️</button>
+            </div>
+          ` : ""}
+        </div>
+      `;
+    }
+
+    window.pickQ = function (idx) {
+      if (qDone) return;
+      qDone = true;
+      qPick = idx;
+      const q = window.WEBSEC_CONTENT.quiz[qIdx];
+      if (idx === q.correct) qScore++;
+      renderMain();
+    };
+
+    function renderGlossary(root) {
+      const all = window.WEBSEC_CONTENT.glossary;
+      const q = glossQ.trim().toLowerCase();
+      const list = all.filter(i => !q || i.term.toLowerCase().includes(q) || i.en.toLowerCase().includes(q) || i.desc.toLowerCase().includes(q));
+      root.innerHTML = `
+        <div class="v-card">
+          <h3 style="margin-bottom:12px;">מילון מונחים</h3>
+          <input id="gSearch" class="input-ui" aria-label="חיפוש מונח במילון" value="${escapeHtml(glossQ)}" placeholder="חפש מונח (XSS, IDOR, Cookie, User-Agent)..." />
+          <div class="takeaway-grid" style="margin-top:16px;">
+            ${list.map(i => `
+              <div class="tk-card">
+                <h4>${escapeHtml(i.term)}</h4>
+                <div style="font-size:0.78rem; color:var(--muted); margin-bottom:6px; direction:ltr; text-align:right;">${escapeHtml(i.en)}</div>
+                <p style="margin:0 0 8px;">${escapeHtml(i.desc)}</p>
+                <div style="font-size:0.82rem; color:var(--amber); font-weight:600;">דוגמה: ${escapeHtml(i.example)}</div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+      const inp = document.getElementById("gSearch");
+      inp.focus();
+      inp.setSelectionRange(inp.value.length, inp.value.length);
+      inp.addEventListener("input", e => { glossQ = e.target.value; renderGlossary(root); });
+    }
+
+    function renderNotes(root) {
+      const tasks = appHomework.tasks || [];
+      root.innerHTML = `
+        <div class="split-playground">
+          <div class="v-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+              <h3>המחברת האישית של אילן</h3>
+              <span id="noteSavedTag" class="done-pill">נשמר אוטומטית</span>
+            </div>
+            <textarea id="pNotes" class="input-ui" aria-label="המחברת האישית של אילן" rows="14">${escapeHtml(appHomework.personal_notes || "")}</textarea>
+
+            <div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+              <div>
+                <h4 style="margin:0;">📁 מצגות, קבצים ותיקיות הקורסים</h4>
+                <p style="margin:2px 0 0; font-size:0.83rem; color:var(--muted);">כל מצגות ה־PDF, סיכומי השיעור והתיקיות הועברו למרכז הקבצים החדש</p>
+              </div>
+              <button type="button" class="v-btn primary" onclick="openFilesCenter('all')">
+                📁 פתח מרכז קבצים, מצגות ותיקיות (${appFiles.length})
+              </button>
+            </div>
+          </div>
+
+          <div class="v-card">
+            <h3 style="margin-bottom:12px;">משימות ומעקב התקדמות</h3>
+            <form id="tForm" style="display:flex; gap:8px; margin-bottom:14px;">
+              <input id="tInput" class="input-ui" aria-label="הוספת משימה חדשה" placeholder="הוסף משימה חדשה..." required />
+              <button class="v-btn primary" type="submit">הוסף</button>
+            </form>
+            ${tasks.map(t => `
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:10px 12px; border-radius:7px; background:var(--subtle); border:1px solid var(--border); margin-bottom:8px;">
+                <label style="display:flex; align-items:center; gap:9px; cursor:pointer; flex:1; ${t.done ? 'text-decoration:line-through; color:var(--muted);' : ''}">
+                  <input type="checkbox" ${t.done ? "checked" : ""} onchange="toggleT('${t.id}')" style="width:17px; height:17px; accent-color:var(--green);" />
+                  <span style="font-size:0.9rem;">${escapeHtml(t.title)}</span>
+                </label>
+                <button type="button" onclick="delT('${t.id}')" aria-label="מחק משימה" style="border:none; background:transparent; color:var(--muted); cursor:pointer;">✕</button>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+
+      let timer = null;
+      const box = document.getElementById("pNotes");
+      box.addEventListener("input", () => {
+        document.getElementById("noteSavedTag").textContent = "שומר...";
+        clearTimeout(timer);
+        timer = setTimeout(async () => {
+          const r = await fetch("/api/notes/personal", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ text: box.value })
+          });
+          const d = await r.json();
+          if (d.ok) { appHomework = d.homework; document.getElementById("noteSavedTag").textContent = "נשמר אוטומטית"; }
+        }, 500);
+      });
+
+      document.getElementById("tForm").addEventListener("submit", async e => {
+        e.preventDefault();
+        const title = document.getElementById("tInput").value.trim();
+        if (!title) return;
+        const r = await fetch("/api/tasks/add", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ title })
+        });
+        const d = await r.json();
+        if (d.ok) { appHomework = d.homework; renderSidebar(); renderMain(); }
+      });
+    }
+
+    window.toggleT = async function (id) {
+      const r = await fetch("/api/tasks/toggle", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id }) });
+      const d = await r.json();
+      if (d.ok) { appHomework = d.homework; renderSidebar(); renderMain(); }
+    };
+
+    window.delT = async function (id) {
+      const r = await fetch("/api/tasks/delete", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id }) });
+      const d = await r.json();
+      if (d.ok) { appHomework = d.homework; renderSidebar(); renderMain(); }
+    };
+
+    function applyServerDataPayload(d) {
+      appHomework = d.homework || appHomework;
+      appNotes = d.notes || [];
+      appPdfs = d.pdfs || [];
+      appFiles = d.files || d.pdfs || [];
+      appFolders = d.folders || [];
+      if (d.base_dir) appBaseDir = d.base_dir;
+      pizzaState = d.pizza_luigi || pizzaState;
+      if (appHomework.networks_hw && window.NETWORKS_STATE) {
+        if (appHomework.networks_hw.studentName) window.NETWORKS_STATE.studentName = appHomework.networks_hw.studentName;
+        if (appHomework.networks_hw.studentDate) window.NETWORKS_STATE.studentDate = appHomework.networks_hw.studentDate;
+      }
+    }
+
+    async function boot() {
+      try {
+        let r = await fetch("/api/data");
+        if (!r.ok) {
+          r = await fetch("/api-data.json");
+        }
+        const d = await r.json();
+        if (d.ok) {
+          applyServerDataPayload(d);
+        }
+      } catch (e) {
+        try {
+          const r2 = await fetch("/api-data.json");
+          const d2 = await r2.json();
+          if (d2.ok) applyServerDataPayload(d2);
+        } catch (e2) {}
+      }
+      renderTopbar();
+      renderSidebar();
+      renderMain();
+    }
+
+    boot();
+    setInterval(async () => {
+      try {
+        const r = await fetch("/api/status");
+        const d = await r.json();
+        if (d.ok) {
+          pizzaState = d.pizza_luigi || pizzaState;
+          if (activeCourse === "websec") renderSidebar();
+        }
+      } catch (e) {}
+    }, 6000);
+  </script>
+</body>
+</html>
