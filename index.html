@@ -1409,7 +1409,7 @@
           title: "תקשורת נתונים ורשתות (714913)",
           shortTitle: "רשתות תקשורת (714913)",
           lecturer: "דורון קימיה • מה״ט",
-          desc: "פרקים 2–7: רכיבי רשת, ענן, טופולוגיות, P2P מול שרת־לקוח, מודל 7 שכבות ה־OSI, סוגי תווך ותקשורת פיזית, שיטות גישה לתווך (Ethernet, CSMA/CD, Token Ring ותחומי התנגשות/שידור), שליף לבחינה ודף עבודה 100 נק׳.",
+          desc: "פרקים 2–8: רכיבי רשת, ענן, טופולוגיות, P2P מול שרת־לקוח, מודל 7 שכבות ה־OSI, סוגי תווך פיזי, שיטות גישה לתווך (Ethernet/CSMA-CD/Token Ring), ציוד תקשורת (Switch/VLAN/Trunk/DTP, Router ו־ACL) + דפי עבודה אינטראקטיביים.",
           defaultView: "net-osi-exam"
         },
         {
@@ -1638,21 +1638,23 @@
           "4": "P2P מול שרת־לקוח • connect מול bind",
           "5": "7 שכבות • PDU • כימוס וקילוף • איתור תקלות",
           "6": "נחושת UTP/STP • סיב SM/MM • אלחוט וגלים T=1/f",
-          "7": "Ethernet 64–1518B • CSMA/CD • Token Ring • תחומי התנגשות"
+          "7": "Ethernet 64–1518B • CSMA/CD • Token Ring • תחומי התנגשות",
+          "8": "NIC • Hub • Switch/VLAN/Trunk/DTP • Router • ACL"
         };
-        const hwStageNum = String(netChs.length + 2).padStart(2, "0");
-        const filesStageNum = String(netChs.length + 3).padStart(2, "0");
+        const hw8StageNum = String(netChs.length + 2).padStart(2, "0");
+        const hwStageNum = String(netChs.length + 3).padStart(2, "0");
+        const filesStageNum = String(netChs.length + 4).padStart(2, "0");
 
         sb.innerHTML = `
           <div>
             ${subjectSwitcherHtml}
-            <div class="sidebar-sec-title">רשתות תקשורת (714913) • שלבים 1–${netChs.length + 3}</div>
+            <div class="sidebar-sec-title">רשתות תקשורת (714913) • שלבים 1–${netChs.length + 4}</div>
 
             <button type="button" class="stage-nav-item ${view === 'net-osi-exam' ? 'active' : ''}" onclick="go('net-osi-exam')">
               <span class="stage-num-box">01</span>
               <div class="stage-nav-text">
-                <div class="stage-nav-title">⚡ הכנה מהירה לבחינה — פרקים 5–7</div>
-                <div class="stage-nav-sub">שליף גישה לתווך (7) + תווך פיזי (6) + OSI (5)</div>
+                <div class="stage-nav-title">⚡ הכנה מהירה לבחינה — פרקים 5–8</div>
+                <div class="stage-nav-sub">שליף ציוד תקשורת (8) + גישה לתווך (7) + 6 + 5</div>
               </div>
             </button>
 
@@ -1670,6 +1672,14 @@
               `;
             }).join("")}
 
+            <button type="button" class="stage-nav-item ${view === 'net-hw-8' ? 'active' : ''}" onclick="go('net-hw-8')">
+              <span class="stage-num-box">${hw8StageNum}</span>
+              <div class="stage-nav-text">
+                <div class="stage-nav-title">📝 דף עבודה פרק 8 — ציוד תקשורת (חדש!)</div>
+                <div class="stage-nav-sub">28 שאלות רמת קושי גבוהה • תרגול ופתרון מלא</div>
+              </div>
+            </button>
+
             <button type="button" class="stage-nav-item ${view === 'net-hw' ? 'active' : ''}" onclick="go('net-hw')">
               <span class="stage-num-box">${hwStageNum}</span>
               <div class="stage-nav-text">
@@ -1682,7 +1692,7 @@
               <span class="stage-num-box">${filesStageNum}</span>
               <div class="stage-nav-text">
                 <div class="stage-nav-title">📁 מצגות, קבצים ותיקיית הקורס</div>
-                <div class="stage-nav-sub">כל מצגות ה־PDF (פרקים 2–7), העלאה וסיכומים</div>
+                <div class="stage-nav-sub">כל מצגות ה־PDF (פרקים 2–8), דפי עבודה וסיכומים</div>
               </div>
             </button>
           </div>
@@ -1880,6 +1890,8 @@
       } else if (view.startsWith("net-ch-")) {
         const chNum = view.replace("net-ch-", "");
         window.renderNetworksChapterLesson(root, chNum);
+      } else if (view === "net-hw-8") {
+        window.renderNetworksHomeworkCh8(root);
       } else if (view === "net-hw") {
         window.renderNetworksHomework(root);
       } else if (view === "net-home" || view === "net-labs") {
